@@ -91,6 +91,15 @@
   section {
     contain: layout style;
   }
+
+  /* Founders section: larger, closer portraits seated lower right above the cards */
+  #founders .portrait-cutout {
+    transform: translateY(18%) scale(1.26) translateZ(0) !important;
+    transform-origin: center bottom !important;
+  }
+  #founders img.portrait-cutout {
+    clip-path: inset(0 0 14% 0);
+  }
 </style>
 <link rel="preload" as="image" href="./covers/pantheon-hero.jpg">
 <link rel="preload" as="image" href="./covers/pavel-cutout.webp?v=3">

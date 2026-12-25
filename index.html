@@ -266,6 +266,12 @@
     flex-direction: column;
     gap: 18px;
   }
+  @keyframes dirFlagshipSheen {
+    0%, 58% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+    68% { opacity: 0.9; }
+    88% { opacity: 0.6; }
+    100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+  }
   .dir-flagship {
     position: relative;
     overflow: hidden;
@@ -277,18 +283,61 @@
     padding: 44px 48px;
     min-height: 248px;
     border-radius: 2rem;
-    border: 1px solid #E9E2D4;
+    background: linear-gradient(135deg, #FFFDF9 0%, #F7EFE1 52%, #EFE2CA 100%) !important;
+    border: 1px solid rgba(196, 162, 102, 0.52) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 22px 54px -20px rgba(20, 20, 20, 0.14), 0 0 40px -10px rgba(212, 175, 106, 0.34) !important;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .dir-flagship::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 75% at 88% 18%, rgba(255, 244, 214, 0.85) 0%, rgba(232, 198, 132, 0.24) 45%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dir-flagship::after {
+    content: "";
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 44%;
+    height: 130%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 252, 240, 0.58) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-18deg);
+    animation: dirFlagshipSheen 7.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
   }
   .dir-flagship:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 42px rgba(20, 20, 20, 0.06);
+    transform: translateY(-4px);
+    border-color: rgba(186, 148, 84, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 28px 64px -18px rgba(20, 20, 20, 0.18), 0 0 54px -8px rgba(212, 175, 106, 0.45) !important;
   }
   .dir-flagship-content {
     position: relative;
     z-index: 2;
     max-width: 680px;
+  }
+  .dir-flagship-content > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.06);
+    border: 1px solid rgba(168, 134, 76, 0.28);
+    color: #141414 !important;
+  }
+  .dir-flagship-content > span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #B8893E;
+    box-shadow: 0 0 8px rgba(184, 137, 62, 0.75);
+    flex-shrink: 0;
   }
   .dir-flagship .dir-flagship-title {
     margin-top: 14px;
@@ -330,7 +379,7 @@
   .dir-hairline-circle {
     position: absolute;
     border-radius: 50%;
-    border: 1px solid rgba(20, 20, 20, 0.07);
+    border: 1px solid rgba(168, 134, 76, 0.16);
     pointer-events: none;
     z-index: 1;
   }
@@ -383,12 +432,12 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  /* RADAR card inspired by radarleads.tech hero */
+  /* RADAR card inspired by radarleads.tech hero (calmed behind flagship) */
   .dir-radar-card {
-    background: #0B0F0D;
+    background: linear-gradient(155deg, #212422 0%, #171A18 100%);
     color: #FAF9F6;
-    border: 1px solid rgba(154, 219, 134, 0.14);
-    box-shadow: 0 14px 36px rgba(7, 15, 10, 0.16);
+    border: 1px solid rgba(250, 249, 246, 0.08);
+    box-shadow: 0 10px 24px rgba(12, 16, 14, 0.09);
     cursor: pointer;
   }
   .dir-radar-bg {
@@ -397,6 +446,11 @@
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
+    opacity: 0.36;
+    transition: opacity 0.4s ease;
+  }
+  .dir-radar-card:hover .dir-radar-bg {
+    opacity: 0.62;
   }
   .dir-radar-glow-green {
     position: absolute;
@@ -405,7 +459,7 @@
     right: -46px;
     bottom: -70px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(67, 156, 61, 0.52) 0%, rgba(46, 111, 45, 0.28) 44%, transparent 72%);
+    background: radial-gradient(circle, rgba(67, 156, 61, 0.22) 0%, rgba(46, 111, 45, 0.10) 44%, transparent 72%);
     filter: blur(24px);
   }
   .dir-radar-glow-amber {
@@ -415,15 +469,15 @@
     right: 12px;
     top: -42px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(188, 145, 58, 0.36) 0%, rgba(158, 123, 52, 0.15) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(188, 145, 58, 0.14) 0%, rgba(158, 123, 52, 0.06) 48%, transparent 72%);
     filter: blur(26px);
   }
   .dir-radar-smoke {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 68% 90% at 12% 50%, rgba(10, 14, 12, 0.94) 0%, rgba(10, 14, 12, 0.72) 50%, transparent 82%),
-      linear-gradient(105deg, rgba(10, 13, 12, 0.94) 0%, rgba(10, 13, 12, 0.74) 52%, rgba(10, 13, 12, 0.14) 100%);
+      radial-gradient(ellipse 68% 90% at 12% 50%, rgba(23, 26, 24, 0.94) 0%, rgba(23, 26, 24, 0.72) 50%, transparent 82%),
+      linear-gradient(105deg, rgba(23, 26, 24, 0.94) 0%, rgba(23, 26, 24, 0.74) 52%, rgba(23, 26, 24, 0.14) 100%);
   }
   .dir-radar-orb {
     position: absolute;
@@ -433,13 +487,13 @@
     top: 50%;
     transform: translateY(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 22%, rgba(15, 22, 18, 0.48) 65%, rgba(9, 13, 11, 0.78) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 22%, rgba(18, 22, 20, 0.42) 65%, rgba(15, 18, 16, 0.65) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
     box-shadow:
-      inset 0 0 30px rgba(190, 152, 68, 0.28),
-      inset -12px -14px 32px rgba(72, 168, 66, 0.30),
-      inset 8px 10px 18px rgba(255, 255, 255, 0.10),
-      0 18px 46px rgba(0, 0, 0, 0.5);
+      inset 0 0 22px rgba(190, 152, 68, 0.12),
+      inset -10px -12px 24px rgba(72, 168, 66, 0.14),
+      inset 6px 8px 14px rgba(255, 255, 255, 0.05),
+      0 14px 34px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(4px);
     overflow: hidden;
   }
@@ -449,7 +503,7 @@
     top: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1px solid rgba(173, 224, 148, 0.22);
+    border: 1px solid rgba(173, 224, 148, 0.12);
   }
   @keyframes dirRadarSpin {
     from { transform: rotate(0deg); }
@@ -459,14 +513,14 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: conic-gradient(from 96deg at 50% 50%, rgba(122, 220, 96, 0.34) 0deg, rgba(122, 220, 96, 0.09) 28deg, transparent 58deg, transparent 360deg);
+    background: conic-gradient(from 96deg at 50% 50%, rgba(122, 220, 96, 0.16) 0deg, rgba(122, 220, 96, 0.04) 28deg, transparent 58deg, transparent 360deg);
     animation: dirRadarSpin 9s linear infinite;
   }
   .dir-orb-shine {
     position: absolute;
     inset: -1px;
     border-radius: 50%;
-    background: linear-gradient(140deg, rgba(255, 255, 255, 0.16) 0%, transparent 32%, transparent 72%, rgba(212, 168, 68, 0.26) 100%);
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.09) 0%, transparent 32%, transparent 72%, rgba(212, 168, 68, 0.14) 100%);
   }
   .dir-orb-blip {
     position: absolute;
@@ -475,15 +529,15 @@
     border-radius: 50%;
     top: 28%;
     left: 66%;
-    background: #E8F8DC;
-    box-shadow: 0 0 8px 2px rgba(154, 240, 128, 0.85);
+    background: rgba(232, 248, 220, 0.65);
+    box-shadow: 0 0 6px 1px rgba(154, 240, 128, 0.4);
   }
   .dir-radar-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #7DE06B;
-    box-shadow: 0 0 8px rgba(125, 224, 107, 0.8);
+    background: #73A868;
+    box-shadow: 0 0 5px rgba(115, 168, 104, 0.35);
     display: inline-block;
     flex-shrink: 0;
   }
@@ -568,33 +622,85 @@
      2. DESKTOP & MOBILE RENDERING OPTIMIZATION
      --------------------------------------------------------------- */
   html, body { overflow-x: clip; }
-  main section:not(#top) {
+  main section:not(#top):not(:has(.pt-flow-4)):not(:has(.pt-flagship-badge)) {
     content-visibility: auto;
     contain-intrinsic-size: auto 600px;
   }
+  section:has(.pt-flow-4),
+  section:has(.pt-flagship-badge) {
+    contain: none;
+    overflow: visible;
+  }
 
   /* ---------------------------------------------------------------
-     3. FLAGSHIP STICKER BADGE ("ФЛАГМАН") ON YOUTUBE-PRODUCTION-90
+     3. FLAGSHIP X-RAY SCAN BADGE ("ФЛАГМАН") ON YOUTUBE-PRODUCTION-90
      --------------------------------------------------------------- */
+  @keyframes ptXrayScan {
+    0% { transform: translateX(-140%) skewX(-22deg); }
+    100% { transform: translateX(260%) skewX(-22deg); }
+  }
+  @keyframes ptXrayGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 24px rgba(56, 217, 255, 0.72),
+        0 0 48px rgba(14, 165, 233, 0.38),
+        0 10px 26px -6px rgba(2, 74, 118, 0.45),
+        inset 0 0 14px rgba(240, 253, 255, 0.82);
+    }
+    50% {
+      box-shadow:
+        0 0 32px rgba(125, 238, 255, 0.92),
+        0 0 64px rgba(56, 217, 255, 0.56),
+        0 12px 30px -6px rgba(2, 74, 118, 0.52),
+        inset 0 0 18px rgba(255, 255, 255, 0.96);
+    }
+  }
   .pt-flagship-badge {
     position: absolute;
-    top: -14px;
-    right: 28px;
+    top: -20px;
+    right: 26px;
     z-index: 10;
-    background: #141414;
-    color: #FAF9F6;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.16) 0px,
+        rgba(255, 255, 255, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      radial-gradient(ellipse 90% 120% at 50% 0%, #C8F8FF 0%, #3AD5FF 36%, #0284C7 76%, #053A5E 100%);
+    color: #FFFFFF;
     font-family: 'Manrope', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    padding: 6px 18px;
+    padding: 10px 26px;
     border-radius: 999px;
-    border: 1.5px solid #FAF9F6;
-    box-shadow: 0 10px 24px -6px rgba(20, 20, 20, 0.42), 0 2px 6px rgba(20, 20, 20, 0.16);
-    transform: rotate(2deg);
+    border: 1.5px solid rgba(224, 251, 255, 0.95);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 22px rgba(125, 238, 255, 0.9), 0 1px 3px rgba(3, 35, 62, 0.72);
+    box-shadow:
+      0 0 24px rgba(56, 217, 255, 0.72),
+      0 0 48px rgba(14, 165, 233, 0.38),
+      0 10px 26px -6px rgba(2, 74, 118, 0.45),
+      inset 0 0 14px rgba(240, 253, 255, 0.82);
+    transform: rotate(-1.5deg);
+    animation: ptXrayGlow 3.2s ease-in-out infinite;
     pointer-events: none;
     white-space: nowrap;
+  }
+  .pt-flagship-badge::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 46%;
+    height: 140%;
+    background: linear-gradient(90deg, transparent 0%, rgba(224, 252, 255, 0.35) 35%, rgba(255, 255, 255, 0.95) 50%, rgba(125, 238, 255, 0.45) 65%, transparent 100%);
+    transform: translateX(-140%) skewX(-22deg);
+    animation: ptXrayScan 3.2s linear infinite;
+    pointer-events: none;
   }
 
   /* ---------------------------------------------------------------
@@ -622,23 +728,39 @@
     gap: 10px;
   }
   .pt-flow-4-card {
+    position: relative;
+    overflow: hidden;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: 1.75rem !important;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+  .pt-flow-4-card:hover {
+    box-shadow: 0 26px 52px -18px rgba(20, 20, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  .surface-obsidian.pt-flow-4-card:hover {
+    box-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .pt-flow-4-card h3,
+  .pt-flow-4-card p {
+    position: relative;
+    z-index: 2;
   }
   .pt-flow-4-arrow-h { display: none; }
   .pt-flow-4-arrow-v { display: flex; padding: 2px 0; }
   @media (min-width: 768px) {
     .pt-flow-4 {
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
       align-items: stretch;
       gap: 0;
     }
     .pt-flow-4-item {
-      flex-direction: row;
-      align-items: stretch;
-      gap: 0;
+      display: contents;
     }
     .pt-flow-4-arrow-h {
       display: flex;
@@ -671,7 +793,7 @@
       gap: 0;
       align-items: stretch;
     }
-    .pt-snake-card { height: 100%; }
+    .pt-snake-card { height: 100%; border-radius: 1.75rem; }
     .pt-snake-c1 { grid-column: 1; grid-row: 1; }
     .pt-snake-a12 { grid-column: 2; grid-row: 1; display: flex; }
     .pt-snake-c2 { grid-column: 3; grid-row: 1; }
@@ -811,10 +933,10 @@
     .pb-20 { padding-bottom: 44px; }
     .mt-24, .mt-28 { margin-top: 56px; }
     .pt-flagship-badge {
-      top: -12px;
-      right: 18px;
-      font-size: 10px;
-      padding: 5px 14px;
+      top: -16px;
+      right: 16px;
+      font-size: 12px;
+      padding: 8px 20px;
     }
 
     /* Comfortable full-width CTAs on mobile */
@@ -1177,6 +1299,63 @@ Error generating stack: `+a.message+`
           const g=window.gsap;
           if(sheen)sheen.style.opacity="0";
           if(g)g.to(card,{rotateX:0,rotateY:0,duration:.45,ease:"power3.out",overwrite:"auto"});
+        };
+        card.addEventListener("touchend",onTouchEnd,{passive:!0});
+        card.addEventListener("touchcancel",onTouchEnd,{passive:!0});
+      }
+    });
+
+    // Services 4-step funnel cards: 3D tilt + magnetic cursor lean + specular sheen
+    document.querySelectorAll(".pt-flow-4-card").forEach(card=>{
+      if(card.dataset.ptFlowBound)return;
+      card.dataset.ptFlowBound="1";
+      let sheen=card.querySelector(".pt-card-sheen");
+      if(!sheen){sheen=document.createElement("div");sheen.className="pt-card-sheen";card.appendChild(sheen);}
+      const isDark=card.classList.contains("surface-obsidian");
+      const sheenAlpha=isDark?"0.22":"0.72";
+      const sheenMid=isDark?"0.06":"0.18";
+      if(isFine&&!isTouchView){
+        card.addEventListener("pointerenter",()=>{
+          sheen.style.opacity="1";
+        });
+        card.addEventListener("pointermove",e=>{
+          const g=window.gsap; if(!g)return;
+          const r=card.getBoundingClientRect();
+          const px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+          const py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+          g.to(card,{
+            rotateY:(px-0.5)*14,
+            rotateX:(0.5-py)*12,
+            x:(px-0.5)*8,
+            y:(py-0.5)*6-5,
+            transformPerspective:900,
+            duration:.32,
+            ease:"power3.out",
+            overwrite:"auto"
+          });
+          sheen.style.background=`radial-gradient(circle 220px at ${px*100}% ${py*100}%, rgba(255,255,255,${sheenAlpha}) 0%, rgba(255,255,255,${sheenMid}) 42%, transparent 72%)`;
+        },{passive:!0});
+        card.addEventListener("pointerleave",()=>{
+          const g=window.gsap;
+          sheen.style.opacity="0";
+          if(g)g.to(card,{rotateX:0,rotateY:0,x:0,y:0,duration:.65,ease:"elastic.out(1, 0.45)",overwrite:"auto"});
+        });
+      }else{
+        const onTouch=e=>{
+          const g=window.gsap; if(!g||!e.touches||!e.touches[0])return;
+          const t=e.touches[0], r=card.getBoundingClientRect();
+          const px=Math.min(1,Math.max(0,(t.clientX-r.left)/r.width));
+          const py=Math.min(1,Math.max(0,(t.clientY-r.top)/r.height));
+          g.to(card,{rotateX:(0.5-py)*6,rotateY:(px-0.5)*7,transformPerspective:850,duration:.24,ease:"power2.out",overwrite:"auto"});
+          sheen.style.opacity="1";
+          sheen.style.background=`radial-gradient(circle 180px at ${px*100}% ${py*100}%, rgba(255,255,255,${sheenAlpha}) 0%, rgba(255,255,255,${sheenMid}) 45%, transparent 72%)`;
+        };
+        card.addEventListener("touchstart",onTouch,{passive:!0});
+        card.addEventListener("touchmove",onTouch,{passive:!0});
+        const onTouchEnd=()=>{
+          const g=window.gsap;
+          sheen.style.opacity="0";
+          if(g)g.to(card,{rotateX:0,rotateY:0,duration:.55,ease:"elastic.out(1, 0.45)",overwrite:"auto"});
         };
         card.addEventListener("touchend",onTouchEnd,{passive:!0});
         card.addEventListener("touchcancel",onTouchEnd,{passive:!0});

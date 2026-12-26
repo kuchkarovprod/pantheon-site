@@ -2364,7 +2364,7 @@ Error generating stack: `+a.message+`
     const items=itemSelector?Array.from(track.querySelectorAll(itemSelector)):Array.from(track.children);
     const n=items.length;
     if(n<2)return null;
-    const looping=n>=3;
+    const looping=n>=4;
     const gap=12;
     let cardW=308, stride=320, centerX=41;
 
@@ -2418,7 +2418,7 @@ Error generating stack: `+a.message+`
         m.el.style.rotate=`${rot.toFixed(2)}deg`;
         m.appliedOp=op;
         m.el.style.opacity=op;
-        m.el.style.visibility=absR>1.62?"hidden":"visible";
+        m.el.style.visibility=absR>2.15?"hidden":"visible";
         if(m.z!==z){m.z=z;m.el.style.zIndex=String(z);}
         m.el.style.pointerEvents=absR>1.15?"none":"auto";
 
@@ -2469,7 +2469,7 @@ Error generating stack: `+a.message+`
       if(!lastT)lastT=now;
       const dt=(now-lastT)/1000;
       lastT=now;
-      const done=stepSpring(state,132,23.0,dt);
+      const done=stepSpring(state,195,28.0,dt);
       render();
       if(done){
         raf=0;
@@ -2505,25 +2505,19 @@ Error generating stack: `+a.message+`
     };
 
     const release=(velCardsPerSec,dxPx,startHPos)=>{
-      state.vel=clamp(velCardsPerSec,-6,6);
-      const startAnchor=Math.round(startHPos??state.pos);
-      if(Math.abs(dxPx)<10 && Math.abs(state.vel)<0.42){
-        state.target=looping?startAnchor:clamp(startAnchor,0,n-1);
-      }else if(Math.abs(state.pos-startAnchor)>=1.15){
-        let target=Math.round(state.pos+state.vel*0.08);
-        if(!looping)target=clamp(target,0,n-1);
-        state.target=target;
+      state.vel=clamp(velCardsPerSec,-5.5,5.5);
+      const basePos=startHPos??state.pos;
+      const startAnchor=looping?Math.round(basePos):clamp(Math.round(basePos),0,n-1);
+      let target=startAnchor;
+      if(Math.abs(dxPx)>=34 || Math.abs(state.vel)>=0.95){
+        const dir=Math.abs(state.vel)>=0.95?(state.vel>0?1:-1):(dxPx<0?1:-1);
+        target=startAnchor+dir;
       }else{
-        let target=Math.round(state.pos+state.vel*0.09);
-        if(Math.abs(dxPx)>=36 && target===startAnchor){
-          target=startAnchor+(dxPx<0?1:-1);
-        }else if(Math.abs(state.vel)>=1.1 && target===startAnchor){
-          target=startAnchor+(state.vel>0?1:-1);
-        }
-        target=clamp(target,startAnchor-1,startAnchor+1);
-        if(!looping)target=clamp(target,0,n-1);
-        state.target=target;
+        target=Math.round(state.pos);
       }
+      target=clamp(target,startAnchor-1,startAnchor+1);
+      if(!looping)target=clamp(target,0,n-1);
+      state.target=target;
       kick();
     };
 

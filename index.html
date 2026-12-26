@@ -991,7 +991,6 @@
     html.pt-deck-mode .dir-flagship:active,
     html.pt-deck-mode .dir-secondary-card:active {
       transition: none !important;
-      transform: none !important;
     }
   }
   .btn-tactile:active,
@@ -999,8 +998,8 @@
   button.rounded-full:active {
     transform: scale(0.96);
   }
-  .dir-flagship:active,
-  .dir-secondary-card:active {
+  .dir-flagship:not(.pt-h-card):active,
+  .dir-secondary-card:not(.pt-h-card):active {
     transform: scale(0.985);
   }
 
@@ -2419,7 +2418,7 @@ Error generating stack: `+a.message+`
         const pe=absR>1.15?"none":"auto";
 
         // Single GPU-composited 3D transform (WebKit 120Hz fast-path, zero rotation subpixel jitter)
-        m.el.style.transform=`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        m.el.style.setProperty("transform",`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`,"important");
         if(m.appliedOp!==op){m.appliedOp=op;m.el.style.opacity=op;}
         if(m.vis!==vis){m.vis=vis;m.el.style.visibility=vis;}
         if(m.z!==z){m.z=z;m.el.style.zIndex=String(z);}

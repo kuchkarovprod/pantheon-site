@@ -75,7 +75,6 @@
     backdrop-filter: blur(12px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
     transform: translateZ(0);
-    will-change: transform;
   }
   .portrait-cutout {
     filter: grayscale(100%) contrast(1.06) drop-shadow(0 18px 26px rgba(14, 14, 14, 0.30)) !important;
@@ -98,13 +97,18 @@
   }
   /* Crisp 120fps hover without fighting Framer Motion */
   .case-card-motion {
-    transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .case-card-motion {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
   .case-card-motion:hover {
     box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.34);
   }
   .case-card-motion img {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
   /* Awwwards GSAP curved obsidian curtain transition */
   #pt-curtain {
@@ -190,14 +194,14 @@
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     transform-origin: center top;
-    transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
   }
   header.fixed.pt-header-hidden {
     opacity: 0;
-    transform: translate3d(0, -110%, 0) scale(0.965);
+    transform: translate3d(0, -110%, 0) scale(0.975);
     pointer-events: none;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.40s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease;
   }
   /* Subtle Apple TV sheen overlay on case cards */
   .pt-card-sheen {
@@ -290,7 +294,7 @@
     border: 1px solid rgba(196, 162, 102, 0.52) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 22px 54px -20px rgba(20, 20, 20, 0.14), 0 0 40px -10px rgba(212, 175, 106, 0.34) !important;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
   }
   .dir-flagship::before {
     content: "";
@@ -400,7 +404,7 @@
     padding: 26px 30px;
     min-height: 208px;
     border-radius: 1.75rem;
-    transition: transform 0.3s ease;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .dir-secondary-card:hover {
     transform: translateY(-2px);
@@ -499,6 +503,7 @@
       0 14px 34px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(4px);
     overflow: hidden;
+    contain: paint;
   }
   .dir-orb-ring {
     position: absolute;
@@ -572,6 +577,20 @@
     .dir-secondary-card {
       padding: 24px;
       min-height: 190px;
+    }
+    .dir-radar-orb {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .dir-radar-glow-green {
+      filter: blur(15px);
+    }
+    .dir-radar-glow-amber {
+      filter: blur(16px);
+    }
+    .dir-flagship,
+    .dir-secondary-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 </style>
@@ -679,6 +698,7 @@
     transform: rotate(-1.5deg) translateZ(0);
     pointer-events: none;
     white-space: nowrap;
+    contain: paint;
   }
   .pt-flagship-badge::before {
     content: "";
@@ -819,8 +839,8 @@
      5. MOBILE POLISH, TOUCH TARGETS & SIGNATURE ANIMATIONS
      --------------------------------------------------------------- */
   @keyframes ptMenuDrop {
-    from { opacity: 0; transform: translateY(-10px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes ptSheenSweep {
     0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
@@ -895,16 +915,24 @@
   .btn-tactile,
   .dir-flagship,
   .dir-secondary-card {
-    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, box-shadow 260ms ease, border-color 240ms ease;
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 220ms ease, border-color 200ms ease;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .btn-tactile,
+    .dir-flagship,
+    .dir-secondary-card,
+    .pt-flow-4-card {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    }
   }
   .btn-tactile:active,
   a.rounded-full:active,
   button.rounded-full:active {
-    transform: scale(0.968);
+    transform: scale(0.96);
   }
   .dir-flagship:active,
   .dir-secondary-card:active {
-    transform: scale(0.988);
+    transform: scale(0.985);
   }
 
   /* Gate sticky-prone hover styles on capability-supporting fine pointers */
@@ -932,9 +960,9 @@
     }
     header.fixed > .liquid-glass-pill {
       padding: 6px 12px 6px 18px;
-      background: rgba(250, 249, 246, 0.92) !important;
-      backdrop-filter: blur(14px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+      background: rgba(250, 249, 246, 0.94) !important;
+      backdrop-filter: blur(10px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
     }
     header.fixed a[href="#/"] {
       min-height: 44px;
@@ -946,12 +974,12 @@
       height: 44px;
     }
     header.fixed > .liquid-glass {
-      animation: ptMenuDrop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: ptMenuDrop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       padding: 14px 18px 18px;
       overscroll-behavior: contain;
       background: rgba(250, 249, 246, 0.97) !important;
-      backdrop-filter: blur(16px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
+      backdrop-filter: blur(12px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
     }
     header.fixed > .liquid-glass nav a,
     header.fixed > .liquid-glass nav button {
@@ -989,8 +1017,8 @@
       border-radius: 2rem;
       min-height: auto !important;
       isolation: isolate;
-      backdrop-filter: blur(14px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+      backdrop-filter: blur(10px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
     }
     section#top h1 {
       padding-inline: 10px;
@@ -1097,7 +1125,7 @@
       padding: 6px;
     }
     .case-card-motion {
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
@@ -1163,6 +1191,12 @@
     border-radius: var(--pt-case-radius) !important;
     clip-path: inset(20px round calc(var(--pt-case-radius) - 1px)) !important;
     -webkit-clip-path: inset(20px round calc(var(--pt-case-radius) - 1px)) !important;
+    contain: paint;
+  }
+  @media (max-width: 767px) {
+    .case-card-motion > img[aria-hidden="true"] {
+      filter: blur(13px) saturate(1.14) !important;
+    }
   }
   .case-card-motion > div[aria-hidden="true"],
   .case-card-motion > .pt-card-sheen,
@@ -1267,33 +1301,21 @@
     html.pt-deck-mode footer::-webkit-scrollbar {
       display: none;
     }
+    html.pt-deck-mode .pt-deck-slide {
+      transition: none !important;
+      border-radius: 0 !important;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
     html.pt-deck-mode .pt-deck-slide.pt-slide-visible {
       visibility: visible;
       pointer-events: auto;
     }
-    html.pt-deck-mode .pt-deck-slide.pt-slide-animating {
-      transition: transform 0.56s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.56s cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    html.pt-deck-mode .pt-deck-slide.pt-slide-receding {
-      border-radius: 28px;
-      overflow: hidden !important;
-    }
 
-    /* Slide-level cohesive entrance choreography on active slide */
+    /* Slide-level continuous linked reveal (driven by rAF spring progress) */
     html.pt-deck-mode .pt-deck-slide .pt-deck-reveal {
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal-d1 {
-      transition-delay: 0.08s;
-    }
-    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal-d2 {
-      transition-delay: 0.16s;
+      will-change: transform, opacity;
+      transition: none !important;
     }
 
     /* Compact, centered slide layouts tailored for Telegram iOS & mobile */
@@ -1477,44 +1499,58 @@
       font-size: clamp(1.95rem, 8.2vw, 2.55rem) !important;
     }
 
-    /* Horizontal swipe card deck tracks */
+    /* Horizontal seamless physics carousel tracks */
     html.pt-deck-mode .pt-h-track {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: stretch !important;
-      gap: 14px !important;
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      touch-action: pan-x pan-y;
-      padding: 8px 9vw 16px !important;
-      margin: 0 !important;
-      scrollbar-width: none;
+      position: relative !important;
+      display: block !important;
+      width: 100% !important;
+      overflow: visible !important;
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+      padding: 0 !important;
+      margin: 8px 0 6px !important;
+      cursor: grab;
     }
-    html.pt-deck-mode .pt-h-track::-webkit-scrollbar {
-      display: none;
+    html.pt-deck-mode .pt-h-track:active {
+      cursor: grabbing;
     }
     html.pt-deck-mode .pt-h-track .pt-h-card {
-      flex: 0 0 82vw !important;
-      width: 82vw !important;
-      max-width: 82vw !important;
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-      opacity: 0.66 !important;
-      transform: scale(0.93) translateZ(0) !important;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, box-shadow 0.36s ease !important;
-      visibility: visible !important;
+      position: absolute !important;
+      top: 10px !important;
+      left: 0 !important;
+      width: 79vw !important;
+      max-width: 360px !important;
       margin: 0 !important;
+      visibility: visible;
+      transform-origin: center center;
+      transform: none !important;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: translate, scale, rotate, opacity;
+      transition: none !important;
     }
-    html.pt-deck-mode .pt-h-track .pt-h-card.pt-h-active {
-      opacity: 1 !important;
-      transform: scale(1) translateZ(0) !important;
+    html.pt-deck-mode .pt-h-track .case-card-motion.pt-mobile-active {
+      border-color: rgba(20, 20, 20, 0.14);
+    }
+    html.pt-deck-mode .pt-h-track .case-card-motion > div.relative.z-10 > div.relative.w-full.overflow-hidden > img {
+      transition: none !important;
+      will-change: transform;
+    }
+    html.pt-deck-mode .pt-h-track .case-card-motion .grid-cols-3 {
+      transition: none !important;
+      will-change: transform, opacity;
+    }
+    html.pt-deck-mode .pt-h-track .dir-flagship::after {
+      animation: none !important;
+      display: none !important;
     }
     html.pt-deck-mode .pt-h-track > .dir-secondary-grid {
       display: contents !important;
+      position: static !important;
+    }
+    html.pt-deck-mode .pt-h-track .pt-h-card:active {
+      transition: none !important;
     }
 
     /* Extra compact rhythm for short Telegram iOS / in-app browser heights (<= 740px) */
@@ -1566,46 +1602,51 @@
       }
     }
 
-    /* Horizontal swipe indicator dots */
+    /* Horizontal swipe indicator dots (100% GPU transform + opacity) */
     .pt-h-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      margin-top: 6px;
-      padding: 4px 0;
+      gap: 10px;
+      margin-top: 2px;
+      padding: 6px 0;
     }
     .pt-h-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       border: 0;
       padding: 0;
-      background: rgba(20, 20, 20, 0.22);
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
-      cursor: pointer;
-    }
-    .pt-h-dot.pt-dot-active {
-      width: 22px;
       background: #141414;
+      opacity: 0.22;
+      transform: scale(1) translateZ(0);
+      will-change: transform, opacity;
+      transition: none;
+      cursor: pointer;
+      position: relative;
+    }
+    .pt-h-dot::before {
+      content: "";
+      position: absolute;
+      inset: -14px -8px;
     }
 
-    /* Right-edge vertical chapter indicator rail */
+    /* Right-edge vertical chapter indicator rail with continuous GPU thumb */
     #pt-deck-rail {
       position: fixed;
       right: max(6px, env(safe-area-inset-right));
       top: 50%;
-      transform: translateY(-50%);
+      transform: translateY(-50%) translateZ(0);
       z-index: 90;
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 8px 4px;
+      gap: 10px;
+      padding: 9px 5px;
       border-radius: 999px;
-      background: rgba(250, 249, 246, 0.58);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(250, 249, 246, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(20, 20, 20, 0.08);
     }
     html.pt-deck-mode #pt-deck-rail {
@@ -1617,27 +1658,37 @@
       border-radius: 999px;
       border: 0;
       padding: 0;
-      background: rgba(20, 20, 20, 0.24);
-      transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+      background: rgba(20, 20, 20, 0.22);
       cursor: pointer;
       position: relative;
+      transition: opacity 0.22s ease;
     }
     #pt-deck-rail button::before {
       content: "";
       position: absolute;
-      inset: -6px -10px;
+      inset: -6px -12px;
     }
-    #pt-deck-rail button.pt-rail-active {
-      height: 20px;
+    #pt-deck-rail #pt-rail-thumb {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 5px;
+      height: 15px;
+      margin-left: -2.5px;
+      margin-top: 0;
+      border-radius: 999px;
       background: #141414;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Hero bottom swipe cue & footer back-to-top pill */
+    /* Hero bottom swipe cue & footer back-to-top pill (smooth fade) */
     #pt-deck-cue {
       position: fixed;
       left: 50%;
       bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 8px, 0);
       z-index: 88;
       display: none;
       align-items: center;
@@ -1645,9 +1696,9 @@
       padding: 9px 18px;
       min-height: 44px;
       border-radius: 999px;
-      background: rgba(250, 249, 246, 0.86);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      background: rgba(250, 249, 246, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(20, 20, 20, 0.12);
       color: #141414;
       font-family: 'Manrope', sans-serif;
@@ -1655,16 +1706,25 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      box-shadow: 0 10px 28px -12px rgba(20, 20, 20, 0.24);
+      box-shadow: 0 10px 26px -12px rgba(20, 20, 20, 0.22);
       cursor: pointer;
-      animation: ptCueFloat 2.4s ease-in-out infinite;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    html.pt-deck-mode #pt-deck-cue {
+      display: inline-flex;
     }
     html.pt-deck-mode #pt-deck-cue.pt-cue-visible {
-      display: inline-flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
+      animation: ptCueFloat 2.6s ease-in-out 0.35s infinite;
     }
     @keyframes ptCueFloat {
       0%, 100% { transform: translate3d(-50%, 0, 0); }
-      50% { transform: translate3d(-50%, -5px, 0); }
+      50% { transform: translate3d(-50%, -4px, 0); }
     }
   }
 </style>
@@ -1903,7 +1963,13 @@ Error generating stack: `+a.message+`
           g.to(obj,{v:meta.val,duration:.88,ease:"power3.out",onUpdate:()=>{el.textContent=fmtMetric(obj.v,meta)},onComplete:()=>{el.textContent=el.dataset.ptOrig}});
         }else if(el.dataset.ptAnim==="h2"&&!el.dataset.ptDone){
           el.dataset.ptDone="1";
-          g.fromTo(el,{clipPath:"inset(0% 0% 100% 0%)",y:24,opacity:0.2},{clipPath:"inset(0% 0% 0% 0%)",y:0,opacity:1,duration:.78,ease:"expo.out",clearProps:"clipPath,transform"});
+          if(document.documentElement.classList.contains("pt-deck-mode"))return;
+          const isMobView=(window.innerWidth||1024)<768||!window.matchMedia("(pointer: fine)").matches;
+          if(isMobView){
+            g.fromTo(el,{y:18,opacity:0},{y:0,opacity:1,duration:.54,ease:"power3.out",clearProps:"transform"});
+          }else{
+            g.fromTo(el,{clipPath:"inset(0% 0% 100% 0%)",y:24,opacity:0.2},{clipPath:"inset(0% 0% 0% 0%)",y:0,opacity:1,duration:.72,ease:"expo.out",clearProps:"clipPath,transform"});
+          }
         }
       });
     },{threshold:0.15,rootMargin:"0px 0px -30px 0px"});
@@ -1942,13 +2008,17 @@ Error generating stack: `+a.message+`
         window._ptMobCardObs=new IntersectionObserver(entries=>{
           entries.forEach(en=>{
             const card=en.target;
+            if(card.closest&&card.closest(".pt-h-track"))return;
             if(en.isIntersecting){
               if(!card.classList.contains("pt-mobile-active")){
                 card.classList.add("pt-mobile-active");
-                const nums=card._ptNums||[];
-                runCounters(nums);
+                if(card._ptCntTimer)clearTimeout(card._ptCntTimer);
+                card._ptCntTimer=setTimeout(()=>{
+                  if(card.classList.contains("pt-mobile-active"))runCounters(card._ptNums||[]);
+                },160);
               }
             }else{
+              if(card._ptCntTimer){clearTimeout(card._ptCntTimer);card._ptCntTimer=0;}
               card.classList.remove("pt-mobile-active");
             }
           });
@@ -2120,129 +2190,390 @@ Error generating stack: `+a.message+`
 
   const isHome=()=>!location.hash||location.hash==="#"||location.hash==="#/"||location.hash.startsWith("#/?");
   const isMob=()=>(window.innerWidth||1024)<768;
+  const clamp=(v,lo,hi)=>v<lo?lo:v>hi?hi:v;
+  const wrapRel=(d,n)=>{let r=((d%n)+n)%n;if(r>=n*0.5)r-=n;return r;};
+  const modIdx=(i,n)=>((Math.round(i)%n)+n)%n;
   const overlayOpen=()=>{
     if(document.querySelector(".pt-contact-modal"))return true;
     const menu=document.querySelector("header.fixed > .liquid-glass");
     return Boolean(menu && menu.offsetParent!==null);
   };
 
+  // Critically-damped spring stepper (sub-stepped for 60/90/120Hz stability)
+  const stepSpring=(s,k,c,dtRaw)=>{
+    const dtTotal=Math.min(0.05,Math.max(0.001,dtRaw));
+    const steps=dtTotal>0.012?Math.ceil(dtTotal/0.008):1;
+    const h=dtTotal/steps;
+    for(let i=0;i<steps;i++){
+      const acc=-k*(s.pos-s.target)-c*s.vel;
+      s.vel+=acc*h;
+      s.pos+=s.vel*h;
+    }
+    if(Math.abs(s.pos-s.target)<0.0009 && Math.abs(s.vel)<0.003){
+      s.pos=s.target;
+      s.vel=0;
+      return true;
+    }
+    return false;
+  };
+
+  const makeVelTracker=()=>{
+    let buf=[];
+    return {
+      reset(){buf.length=0;},
+      push(x,y,t){
+        buf.push({x,y,t});
+        const cut=t-110;
+        while(buf.length>2 && buf[0].t<cut)buf.shift();
+      },
+      get(now){
+        if(buf.length<2)return {vx:0,vy:0};
+        const last=buf[buf.length-1];
+        if(now-last.t>95)return {vx:0,vy:0};
+        let first=buf[0];
+        for(let i=buf.length-2;i>=0;i--){
+          if(last.t-buf[i].t>=28){first=buf[i];break;}
+        }
+        const dt=(last.t-first.t)/1000;
+        if(dt<0.008)return {vx:0,vy:0};
+        return {vx:(last.x-first.x)/dt,vy:(last.y-first.y)/dt};
+      }
+    };
+  };
+
   let active=false;
   let slides=[];
-  let idx=0;
-  let busy=false;
-  let touch=null;
-  let wheelLock=0;
-  let rail=null;
-  let cue=null;
-  let deckDotEls=[];
-  let hCleanup=[];
+  let revealEls=[];
+  let vState={pos:0,vel:0,target:0};
+  let vRaf=0, vLastT=0, vK=132, vC=23.0;
+  let vSettledIdx=0;
+  let vCaseTimer=0;
+  let gesture=null; // {id, startX, startY, startPos, axis, hCtrl, maxMove, isMouse, startTarget}
+  const vel=makeVelTracker();
 
-  const cleanHorizontal=()=>{
-    hCleanup.forEach(fn=>{try{fn();}catch(_){}});
-    hCleanup=[];
-    document.querySelectorAll(".pt-h-dots").forEach(el=>el.remove());
-    document.querySelectorAll(".pt-h-track").forEach(el=>{
-      el.classList.remove("pt-h-track");
-    });
-    document.querySelectorAll(".pt-h-card").forEach(el=>{
-      el.classList.remove("pt-h-card","pt-h-active");
+  let rail=null, railThumb=null, railBtns=[], railStartY=10, railStep=15;
+  let cue=null, lastCueState="";
+  let hCtrls=[];
+  let wheelLockT=0, hWheelLockT=0;
+  let touchActive=false;
+
+  const triggerCardSheen=(card,runCnt)=>{
+    if(!card||!card.classList.contains("case-card-motion"))return;
+    card.classList.remove("pt-mobile-active");
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        if(!card.isConnected)return;
+        card.classList.add("pt-mobile-active");
+        if(runCnt){
+          if(card._ptCntTimer)clearTimeout(card._ptCntTimer);
+          card._ptCntTimer=setTimeout(()=>{
+            const g=window.gsap;
+            const nums=card._ptNums||[];
+            if(!g||!nums.length)return;
+            nums.forEach((n,k)=>{
+              const orig=n.dataset.ptOrig;if(!orig)return;
+              const m=orig.trim().match(/^([^\d]*)(\d[\d\s]*(?:[.,]\d+)?)(.*)$/);
+              if(!m)return;
+              const hasSp=/\s/.test(m[2]), hasCm=m[2].includes(","), dec=(m[2].split(/[.,]/)[1]||"").length;
+              const val=parseFloat(m[2].replace(/\s+/g,"").replace(",","."));
+              if(isNaN(val)||val<=1)return;
+              if(n._ptTween)n._ptTween.kill();
+              const obj={v:val*0.5};
+              n._ptTween=g.to(obj,{v:val,duration:.46,delay:k*0.035,ease:"power3.out",onUpdate:()=>{
+                let s=dec>0?obj.v.toFixed(dec):String(Math.round(obj.v));
+                if(hasSp){const p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");s=p.join(".");}
+                if(hasCm)s=s.replace(".",",");
+                n.textContent=m[1]+s+m[3];
+              },onComplete:()=>{n.textContent=orig;}});
+            });
+          },110);
+        }
+      });
     });
   };
 
-  const setupHorizontalTrack=(track, itemSelector, dotTheme)=>{
-    if(!track)return;
-    // Collect direct cards (note: for Directions, .dir-secondary-grid uses display:contents)
-    let items=[];
-    if(itemSelector){
-      items=Array.from(track.querySelectorAll(itemSelector));
-    }else{
-      items=Array.from(track.children);
-    }
-    if(items.length<2)return;
+  // Seamless cyclic (infinite for N>=3) / elastic (N===2) physics horizontal carousel
+  const createHorizontalTrack=(track, itemSelector)=>{
+    if(!track)return null;
+    const items=itemSelector?Array.from(track.querySelectorAll(itemSelector)):Array.from(track.children);
+    const n=items.length;
+    if(n<2)return null;
+    const looping=n>=3;
+    const gap=12;
+    let cardW=308, stride=320, centerX=41;
+
     track.classList.add("pt-h-track");
-    items.forEach((it,i)=>{
-      it.classList.add("pt-h-card");
-      it.classList.toggle("pt-h-active",i===0);
+    const metas=items.map((el,i)=>{
+      el.classList.add("pt-h-card");
+      const isCase=el.classList.contains("case-card-motion");
+      const cover=isCase?el.querySelector("div.relative.z-10 > div.relative.w-full.overflow-hidden > img"):null;
+      const metrics=isCase?el.querySelector(".grid-cols-3"):null;
+      return {el,cover,metrics,isCase,z:-1,rel:0,idx:i,appliedOp:"1"};
     });
 
-    // Dots bar placed after track (inside same parent container)
     const dots=document.createElement("div");
     dots.className="pt-h-dots";
-    const dotBtns=items.map((it,i)=>{
+    const dotBtns=items.map((_,i)=>{
       const b=document.createElement("button");
       b.type="button";
-      b.className="pt-h-dot"+(i===0?" pt-dot-active":"");
-      b.setAttribute("aria-label","Карточка "+(i+1)+" из "+items.length);
+      b.className="pt-h-dot";
+      b.setAttribute("aria-label","Карточка "+(i+1)+" из "+n);
       b.addEventListener("click",e=>{
         e.stopPropagation();
-        const target=it;
-        const left=target.offsetLeft - (track.clientWidth - target.offsetWidth)/2;
-        track.scrollTo({left:Math.max(0,left),behavior:"smooth"});
+        goTo(i,true);
       });
       dots.appendChild(b);
       return b;
     });
     track.insertAdjacentElement("afterend",dots);
 
-    let lastActive=0;
-    const activateCard=newIdx=>{
-      if(newIdx<0||newIdx>=items.length)return;
-      items.forEach((it,i)=>{
-        const isA=i===newIdx;
-        it.classList.toggle("pt-h-active",isA);
-        if(it.classList.contains("case-card-motion")){
-          if(isA){
-            it.classList.remove("pt-mobile-active");
-            void it.offsetWidth;
-            it.classList.add("pt-mobile-active");
-            const nums=it._ptNums||[];
-            const g=window.gsap;
-            if(g&&nums.length){
-              nums.forEach((n,k)=>{
-                const orig=n.dataset.ptOrig;if(!orig)return;
-                const m=orig.trim().match(/^([^\d]*)(\d[\d\s]*(?:[.,]\d+)?)(.*)$/);
-                if(!m)return;
-                const hasSp=/\s/.test(m[2]), hasCm=m[2].includes(","), dec=(m[2].split(/[.,]/)[1]||"").length;
-                const val=parseFloat(m[2].replace(/\s+/g,"").replace(",","."));
-                if(isNaN(val)||val<=1)return;
-                if(n._ptTween)n._ptTween.kill();
-                const obj={v:val*0.35};
-                n._ptTween=g.to(obj,{v:val,duration:.54,delay:k*0.04,ease:"power3.out",onUpdate:()=>{
-                  let s=dec>0?obj.v.toFixed(dec):String(Math.round(obj.v));
-                  if(hasSp){const p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");s=p.join(".");}
-                  if(hasCm)s=s.replace(".",",");
-                  n.textContent=m[1]+s+m[3];
-                },onComplete:()=>{n.textContent=orig;}});
-              });
-            }
-          }else{
-            it.classList.remove("pt-mobile-active");
-          }
+    const state={pos:0,vel:0,target:0};
+    let raf=0, lastT=0, lastActive=0, writingStyle=false;
+
+    const render=()=>{
+      const pos=state.pos;
+      const activeIdx=modIdx(pos,n);
+      writingStyle=true;
+      metas.forEach((m,i)=>{
+        const rel=looping?wrapRel(i-pos,n):(i-pos);
+        m.rel=rel;
+        const absR=Math.abs(rel);
+        const focus=Math.max(0,1-absR);
+        const x=centerX+rel*stride;
+        const y=Math.min(1.4,absR)*9;
+        const sc=1-Math.min(1.25,absR)*0.082;
+        const rot=clamp(rel*-1.35,-2.4,2.4);
+        const op=(absR>1.48?0:clamp(1-absR*0.36,0,1)).toFixed(3);
+        const z=Math.round(30-absR*8);
+
+        // Use individual CSS transform properties so Framer Motion's inline `transform` cannot overwrite carousel position
+        m.el.style.translate=`${x.toFixed(2)}px ${y.toFixed(2)}px`;
+        m.el.style.scale=sc.toFixed(4);
+        m.el.style.rotate=`${rot.toFixed(2)}deg`;
+        m.appliedOp=op;
+        m.el.style.opacity=op;
+        m.el.style.visibility=absR>1.62?"hidden":"visible";
+        if(m.z!==z){m.z=z;m.el.style.zIndex=String(z);}
+        m.el.style.pointerEvents=absR>1.15?"none":"auto";
+
+        if(m.cover){
+          const clRel=clamp(rel,-1.4,1.4);
+          const px=clRel*-11;
+          const imgSc=1.0+Math.min(1,absR)*0.055;
+          m.cover.style.transform=`translate3d(${px.toFixed(2)}px, 0, 0) scale(${imgSc.toFixed(4)})`;
+        }
+        if(m.metrics){
+          const mo=0.34+focus*0.66;
+          const my=(1-focus)*6;
+          m.metrics.style.opacity=mo.toFixed(3);
+          m.metrics.style.transform=`translate3d(0, ${my.toFixed(2)}px, 0)`;
         }
       });
-      dotBtns.forEach((b,i)=>b.classList.toggle("pt-dot-active",i===newIdx));
+      writingStyle=false;
+
+      dotBtns.forEach((b,i)=>{
+        const d=looping?Math.abs(wrapRel(i-pos,n)):Math.abs(i-pos);
+        const f=clamp(1-d,0,1);
+        const ds=1+f*0.72;
+        const dop=0.22+f*0.78;
+        b.style.transform=`scale(${ds.toFixed(3)}) translateZ(0)`;
+        b.style.opacity=dop.toFixed(3);
+      });
+
+      if(activeIdx!==lastActive){
+        lastActive=activeIdx;
+        metas.forEach((m,i)=>m.el.classList.toggle("pt-h-active",i===activeIdx));
+      }
     };
 
-    let raf=0;
-    const onScroll=()=>{
-      if(raf)return;
-      raf=requestAnimationFrame(()=>{
-        raf=0;
-        const center=track.scrollLeft+track.clientWidth/2;
-        let best=0,bestD=Infinity;
-        items.forEach((it,i)=>{
-          const ic=it.offsetLeft+it.offsetWidth/2;
-          const d=Math.abs(ic-center);
-          if(d<bestD){bestD=d;best=i;}
-        });
-        if(best!==lastActive){
-          lastActive=best;
-          activateCard(best);
-        }
-      });
+    const onSettle=()=>{
+      const a=modIdx(state.pos,n);
+      const m=metas[a];
+      if(m&&m.isCase){
+        triggerCardSheen(m.el,true);
+      }
     };
-    track.addEventListener("scroll",onScroll,{passive:true});
-    hCleanup.push(()=>{track.removeEventListener("scroll",onScroll);if(raf)cancelAnimationFrame(raf);});
+
+    const stop=()=>{
+      if(raf){cancelAnimationFrame(raf);raf=0;}
+      state.vel=0;
+    };
+
+    const tick=now=>{
+      if(!lastT)lastT=now;
+      const dt=(now-lastT)/1000;
+      lastT=now;
+      const done=stepSpring(state,132,23.0,dt);
+      render();
+      if(done){
+        raf=0;
+        lastT=0;
+        onSettle();
+      }else{
+        raf=requestAnimationFrame(tick);
+      }
+    };
+
+    const kick=()=>{
+      if(!raf){lastT=0;raf=requestAnimationFrame(tick);}
+    };
+
+    const goTo=(k,shortest=false)=>{
+      if(looping){
+        state.target=shortest?state.pos+wrapRel(k-state.pos,n):k;
+      }else{
+        state.target=clamp(k,0,n-1);
+      }
+      kick();
+    };
+
+    const dragTo=rawPos=>{
+      if(looping){
+        state.pos=rawPos;
+      }else{
+        if(rawPos<0)state.pos=rawPos*0.26;
+        else if(rawPos>n-1)state.pos=(n-1)+(rawPos-(n-1))*0.26;
+        else state.pos=rawPos;
+      }
+      render();
+    };
+
+    const release=(velCardsPerSec,dxPx,startHPos)=>{
+      state.vel=clamp(velCardsPerSec,-6,6);
+      const startAnchor=Math.round(startHPos??state.pos);
+      if(Math.abs(dxPx)<10 && Math.abs(state.vel)<0.42){
+        state.target=looping?startAnchor:clamp(startAnchor,0,n-1);
+      }else if(Math.abs(state.pos-startAnchor)>=1.15){
+        let target=Math.round(state.pos+state.vel*0.08);
+        if(!looping)target=clamp(target,0,n-1);
+        state.target=target;
+      }else{
+        let target=Math.round(state.pos+state.vel*0.09);
+        if(Math.abs(dxPx)>=36 && target===startAnchor){
+          target=startAnchor+(dxPx<0?1:-1);
+        }else if(Math.abs(state.vel)>=1.1 && target===startAnchor){
+          target=startAnchor+(state.vel>0?1:-1);
+        }
+        target=clamp(target,startAnchor-1,startAnchor+1);
+        if(!looping)target=clamp(target,0,n-1);
+        state.target=target;
+      }
+      kick();
+    };
+
+    const measure=()=>{
+      const vw=track.clientWidth||window.innerWidth||390;
+      cardW=Math.min(360,Math.round(vw*0.79));
+      stride=cardW+gap;
+      centerX=(vw-cardW)/2;
+      let maxH=0;
+      metas.forEach(m=>{
+        m.el.style.width=cardW+"px";
+        m.el.style.maxWidth=cardW+"px";
+        m.el.style.height="";
+        const h=m.el.offsetHeight||0;
+        if(h>maxH)maxH=h;
+      });
+      if(maxH>60){
+        metas.forEach(m=>{m.el.style.height=maxH+"px";});
+        track.style.height=(maxH+28)+"px";
+      }
+      render();
+    };
+
+    // Click capture: suppress after drag; tap side peek to glide it into center
+    let suppressClick=false;
+    const onClickCapture=e=>{
+      if(suppressClick){
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick=false;
+        return;
+      }
+      const card=e.target.closest&&e.target.closest(".pt-h-card");
+      if(!card||!track.contains(card))return;
+      const m=metas.find(it=>it.el===card);
+      if(!m)return;
+      if(Math.abs(m.rel)>0.36){
+        e.preventDefault();
+        e.stopPropagation();
+        goTo(m.idx,true);
+      }
+    };
+    track.addEventListener("click",onClickCapture,true);
+
+    // Guard card opacity if Framer Motion whileInView tries to write inline opacity during reveal
+    const moObs=new MutationObserver(muts=>{
+      if(writingStyle)return;
+      writingStyle=true;
+      for(const mu of muts){
+        const m=metas.find(it=>it.el===mu.target);
+        if(m && m.el.style.opacity!==m.appliedOp){
+          m.el.style.opacity=m.appliedOp;
+        }
+      }
+      writingStyle=false;
+    });
+    metas.forEach(m=>moObs.observe(m.el,{attributes:true,attributeFilter:["style"]}));
+
+    // Re-measure when images/fonts finish loading
+    let ro=null;
+    if("ResizeObserver" in window){
+      let roTimer=0;
+      ro=new ResizeObserver(()=>{
+        clearTimeout(roTimer);
+        roTimer=setTimeout(measure,60);
+      });
+      ro.observe(track);
+    }
+    const imgListeners=[];
+    track.querySelectorAll("img").forEach(img=>{
+      if(!img.complete){
+        const onL=()=>measure();
+        img.addEventListener("load",onL,{once:true});
+        imgListeners.push([img,onL]);
+      }
+    });
+
+    metas[0].el.classList.add("pt-h-active");
+    measure();
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(()=>{if(active)measure();});
+    }
+
+    return {
+      track,
+      n,
+      looping,
+      getPos:()=>state.pos,
+      getStride:()=>stride,
+      getActiveCard:()=>metas[modIdx(state.pos,n)]?.el||null,
+      stop,
+      dragTo,
+      release,
+      goTo,
+      measure,
+      markSuppressClick:(v)=>{suppressClick=v;},
+      destroy:()=>{
+        stop();
+        moObs.disconnect();
+        track.removeEventListener("click",onClickCapture,true);
+        if(ro)ro.disconnect();
+        imgListeners.forEach(([im,fn])=>im.removeEventListener("load",fn));
+        dots.remove();
+        track.classList.remove("pt-h-track");
+        track.style.height="";
+        metas.forEach(m=>{
+          m.el.classList.remove("pt-h-card","pt-h-active","pt-mobile-active");
+          m.el.style.cssText="";
+          m.el.style.translate="";
+          m.el.style.scale="";
+          m.el.style.rotate="";
+          if(m.cover)m.cover.style.transform="";
+          if(m.metrics){m.metrics.style.opacity="";m.metrics.style.transform="";}
+        });
+      }
+    };
   };
 
   const ensureChrome=()=>{
@@ -2257,20 +2588,26 @@ Error generating stack: `+a.message+`
       cue.id="pt-deck-cue";
       cue.type="button";
       cue.addEventListener("click",()=>{
-        if(idx<slides.length-1)goTo(idx+1);
-        else goTo(0);
+        const cur=Math.round(vState.pos);
+        if(cur<slides.length-1)goToSlide(cur+1);
+        else goToSlide(0);
       });
       document.body.appendChild(cue);
     }
   };
 
-  const updateChrome=()=>{
-    if(!rail||!cue)return;
-    deckDotEls.forEach((b,i)=>b.classList.toggle("pt-rail-active",i===idx));
-    if(idx===0){
+  const updateCue=()=>{
+    if(!cue||!slides.length)return;
+    const near=Math.round(vState.pos);
+    let mode="none";
+    if(near===0)mode="top";
+    else if(near===slides.length-1)mode="end";
+    if(mode===lastCueState)return;
+    lastCueState=mode;
+    if(mode==="top"){
       cue.innerHTML='<span>Свайп вверх</span><span aria-hidden="true">↑</span>';
       cue.classList.add("pt-cue-visible");
-    }else if(idx===slides.length-1){
+    }else if(mode==="end"){
       cue.innerHTML='<span aria-hidden="true">↑</span><span>В начало</span>';
       cue.classList.add("pt-cue-visible");
     }else{
@@ -2278,213 +2615,281 @@ Error generating stack: `+a.message+`
     }
   };
 
-  const positionSlides=(animate=false)=>{
-    slides.forEach((s,i)=>{
-      s.classList.toggle("pt-slide-animating",animate);
-      s.classList.remove("pt-slide-visible","pt-slide-current","pt-slide-receding");
-      if(i===idx){
-        s.classList.add("pt-slide-visible","pt-slide-current");
-        s.style.zIndex="20";
-        s.style.transform="translate3d(0, 0%, 0) scale(1)";
-        s.style.opacity="1";
-        // Trigger active case card sheen/counters when landing on Cases slide
-        const actCase=s.querySelector(".case-card-motion.pt-h-active");
-        if(actCase&&animate){
-          setTimeout(()=>{
-            actCase.classList.remove("pt-mobile-active");
-            void actCase.offsetWidth;
-            actCase.classList.add("pt-mobile-active");
-          },240);
-        }
-      }else if(i<idx){
-        s.style.zIndex="10";
-        s.style.transform="translate3d(0, -16%, 0) scale(0.93)";
-        s.style.opacity="0";
-        s.classList.add("pt-slide-receding");
+  const renderSlides=()=>{
+    const pos=vState.pos;
+    const n=slides.length;
+    for(let i=0;i<n;i++){
+      const s=slides[i];
+      const d=i-pos;
+      const absD=Math.abs(d);
+      if(absD>=1.14){
+        if(s.style.visibility!=="hidden")s.style.visibility="hidden";
+        s.style.pointerEvents="none";
+        s.classList.remove("pt-slide-visible","pt-slide-current");
+        if(s.scrollTop!==0)s.scrollTop=0;
       }else{
-        s.style.zIndex="25";
-        s.style.transform="translate3d(0, 100%, 0) scale(1)";
-        s.style.opacity="1";
+        s.style.visibility="visible";
+        s.classList.add("pt-slide-visible");
+        const isCurr=absD<0.45;
+        s.classList.toggle("pt-slide-current",isCurr);
+        s.style.pointerEvents=absD<0.35?"auto":"none";
+        if(d>=0){
+          s.style.zIndex="24";
+          s.style.transform=`translate3d(0, ${(d*100).toFixed(3)}%, 0) scale(1)`;
+          s.style.opacity="1";
+        }else{
+          const rec=clamp(-d,0,1.1);
+          s.style.zIndex="14";
+          s.style.transform=`translate3d(0, ${(-rec*18).toFixed(3)}%, 0) scale(${(1-rec*0.056).toFixed(4)})`;
+          s.style.opacity=(1-rec*0.72).toFixed(3);
+        }
       }
-    });
-    updateChrome();
+      // Linked inner entrance choreography
+      const revs=revealEls[i];
+      if(revs&&revs.length&&absD<1.25){
+        revs.forEach((el,k)=>{
+          const p=clamp(1-absD*(1.35+k*0.18),0,1);
+          const ease=1-Math.pow(1-p,3);
+          el.style.opacity=ease.toFixed(3);
+          el.style.transform=`translate3d(0, ${((1-ease)*(18+k*8)).toFixed(2)}px, 0)`;
+        });
+      }
+    }
+    if(railThumb){
+      const maxPos=Math.max(1,n-1);
+      const rp=clamp(pos,0,maxPos);
+      const stretch=1+Math.min(0.65,Math.abs(vState.vel)*0.16);
+      const ty=railStartY+rp*railStep;
+      railThumb.style.transform=`translate3d(0, ${ty.toFixed(2)}px, 0) scaleY(${stretch.toFixed(3)})`;
+    }
+    updateCue();
   };
 
-  const goTo=(targetIdx)=>{
-    if(!active||busy)return;
-    const clamped=Math.max(0,Math.min(slides.length-1,targetIdx));
-    if(clamped===idx){
-      positionSlides(true);
-      return;
-    }
-    busy=true;
-    const prev=idx;
-    const dir=clamped>prev?1:-1;
-    idx=clamped;
+  const stopV=()=>{
+    if(vRaf){cancelAnimationFrame(vRaf);vRaf=0;}
+    vState.vel=0;
+  };
 
-    // Make both outgoing and incoming slides visible during unified transition
-    slides.forEach((s,i)=>{
-      s.classList.toggle("pt-slide-animating",true);
-      s.classList.remove("pt-slide-visible","pt-slide-current","pt-slide-receding");
-      if(i===idx){
-        s.classList.add("pt-slide-visible","pt-slide-current");
-        s.scrollTop=0;
-        s.style.zIndex=dir>0?"26":"22";
-        s.style.transform="translate3d(0, 0%, 0) scale(1)";
-        s.style.opacity="1";
-      }else if(i===prev){
-        s.classList.add("pt-slide-visible","pt-slide-receding");
-        s.style.zIndex=dir>0?"18":"26";
-        s.style.transform=dir>0?"translate3d(0, -16%, 0) scale(0.93)":"translate3d(0, 100%, 0) scale(1)";
-        s.style.opacity=dir>0?"0.22":"1";
-      }else if(i<idx){
-        s.style.zIndex="5";
-        s.style.transform="translate3d(0, -16%, 0) scale(0.93)";
-        s.style.opacity="0";
-      }else{
-        s.style.zIndex="28";
-        s.style.transform="translate3d(0, 100%, 0) scale(1)";
-        s.style.opacity="1";
+  const onVSettle=()=>{
+    const landed=Math.round(vState.pos);
+    if(landed!==vSettledIdx){
+      vSettledIdx=landed;
+      const slide=slides[landed];
+      const actCase=slide&&slide.querySelector(".case-card-motion.pt-h-active");
+      if(actCase){
+        if(vCaseTimer)clearTimeout(vCaseTimer);
+        vCaseTimer=setTimeout(()=>triggerCardSheen(actCase,true),60);
       }
-    });
-    updateChrome();
-
-    const landed=slides[idx];
-    const actCase=landed&&landed.querySelector(".case-card-motion.pt-h-active");
-    if(actCase){
-      setTimeout(()=>{
-        actCase.classList.remove("pt-mobile-active");
-        void actCase.offsetWidth;
-        actCase.classList.add("pt-mobile-active");
-      },220);
     }
+    renderSlides();
+  };
 
-    setTimeout(()=>{
-      busy=false;
-      positionSlides(false);
-    },580);
+  const tickV=now=>{
+    if(!vLastT)vLastT=now;
+    const dt=(now-vLastT)/1000;
+    vLastT=now;
+    const done=stepSpring(vState,vK,vC,dt);
+    renderSlides();
+    if(done){
+      vRaf=0;
+      vLastT=0;
+      onVSettle();
+    }else{
+      vRaf=requestAnimationFrame(tickV);
+    }
+  };
+
+  const kickV=()=>{
+    if(!vRaf){vLastT=0;vRaf=requestAnimationFrame(tickV);}
+  };
+
+  const goToSlide=(targetIdx,initVel=0,tight=false)=>{
+    if(!active)return;
+    const clamped=clamp(Math.round(targetIdx),0,slides.length-1);
+    vState.target=clamped;
+    if(initVel!==0)vState.vel=clamp(initVel,-8,8);
+    vK=tight?176:132;
+    vC=tight?26.6:23.0;
+    kickV();
   };
 
   const canScrollSlide=(s,dy)=>{
     if(!s)return false;
     const maxS=s.scrollHeight-s.clientHeight;
-    if(maxS<=4)return false;
-    if(dy>0&&s.scrollTop>2)return true;      // pulling down to scroll up inside slide
-    if(dy<0&&s.scrollTop<maxS-2)return true; // pushing up to scroll down inside slide
+    if(maxS<=6)return false;
+    if(dy>0&&s.scrollTop>2)return true;
+    if(dy<0&&s.scrollTop<maxS-2)return true;
     return false;
   };
 
+  const findHCtrl=target=>{
+    if(!target||!target.closest)return null;
+    const tr=target.closest(".pt-h-track");
+    if(!tr)return null;
+    return hCtrls.find(c=>c&&c.track===tr)||null;
+  };
+
+  const beginGesture=(x,y,target,isMouse)=>{
+    if(!active||overlayOpen())return;
+    const now=performance.now();
+    const hCtrl=findHCtrl(target);
+    vel.reset();
+    vel.push(x,y,now);
+    gesture={
+      startX:x,startY:y,dx:0,dy:0,maxMove:0,
+      axis:null,hCtrl,isMouse,
+      startVPos:vState.pos,
+      startHPos:hCtrl?hCtrl.getPos():0,
+      grabbedV:false,grabbedH:false
+    };
+  };
+
+  const moveGesture=(x,y,e)=>{
+    if(!gesture||!active||overlayOpen())return;
+    const now=performance.now();
+    const dx=x-gesture.startX;
+    const dy=y-gesture.startY;
+    gesture.dx=dx;gesture.dy=dy;
+    const dist=Math.hypot(dx,dy);
+    if(dist>gesture.maxMove)gesture.maxMove=dist;
+    vel.push(x,y,now);
+
+    if(!gesture.axis){
+      if(Math.abs(dx)<6&&Math.abs(dy)<6)return;
+      if(gesture.hCtrl && Math.abs(dx)>=Math.abs(dy)*0.78){
+        gesture.axis="x";
+        gesture.grabbedH=true;
+        gesture.hCtrl.stop();
+        gesture.startHPos=gesture.hCtrl.getPos();
+      }else{
+        gesture.axis="y";
+      }
+    }
+
+    if(gesture.axis==="x"&&gesture.hCtrl){
+      if(e&&e.cancelable)e.preventDefault();
+      const raw=gesture.startHPos - dx/Math.max(1,gesture.hCtrl.getStride());
+      gesture.hCtrl.dragTo(raw);
+      return;
+    }
+
+    // Vertical deck 1:1 tracking (interrupts any in-flight spring immediately)
+    const cur=slides[clamp(Math.round(vState.pos),0,slides.length-1)];
+    if(!gesture.grabbedV && canScrollSlide(cur,dy))return;
+    if(!gesture.grabbedV){
+      gesture.grabbedV=true;
+      stopV();
+      gesture.startVPos=vState.pos;
+    }
+    if(e&&e.cancelable)e.preventDefault();
+    const vh=Math.max(1,window.innerHeight);
+    let raw=gesture.startVPos - dy/vh;
+    const maxP=slides.length-1;
+    if(raw<0)raw=raw*0.24;
+    else if(raw>maxP)raw=maxP+(raw-maxP)*0.24;
+    vState.pos=raw;
+    renderSlides();
+  };
+
+  const endGesture=()=>{
+    if(!gesture||!active){gesture=null;return;}
+    const g=gesture;
+    gesture=null;
+    const now=performance.now();
+    const {vx,vy}=vel.get(now);
+
+    if(g.axis==="x"&&g.hCtrl){
+      g.hCtrl.markSuppressClick(g.maxMove>8);
+      const vCards=-vx/Math.max(1,g.hCtrl.getStride());
+      g.hCtrl.release(vCards,g.dx,g.startHPos);
+      return;
+    }
+
+    if(g.grabbedV){
+      const vh=Math.max(1,window.innerHeight);
+      const vSlides=-vy/vh;
+      const anchor=Math.round(g.startVPos);
+      const maxP=slides.length-1;
+      if(Math.abs(g.dy)<12 && Math.abs(vSlides)<0.42){
+        goToSlide(vState.pos,vSlides,true);
+        return;
+      }
+      const proj=vState.pos+vSlides*0.21;
+      let target=Math.round(proj);
+      if(Math.abs(g.dy)>=48 && target===anchor){
+        target=anchor+(g.dy<0?1:-1);
+      }
+      target=clamp(target,anchor-1,anchor+1);
+      target=clamp(target,0,maxP);
+      goToSlide(target,vSlides,target===anchor);
+    }
+  };
+
   const onTouchStart=e=>{
-    if(!active||busy||overlayOpen())return;
+    touchActive=true;
     if(e.touches.length!==1)return;
     const t=e.touches[0];
-    const inH=Boolean(e.target.closest&&e.target.closest(".pt-h-track"));
-    touch={x:t.clientX,y:t.clientY,t:Date.now(),axis:null,inH,dy:0,dx:0};
+    beginGesture(t.clientX,t.clientY,e.target,false);
   };
-
   const onTouchMove=e=>{
-    if(!touch||!active||busy||overlayOpen())return;
+    if(!gesture||gesture.isMouse||e.touches.length!==1)return;
     const t=e.touches[0];
-    const dx=t.clientX-touch.x;
-    const dy=t.clientY-touch.y;
-    touch.dx=dx;touch.dy=dy;
-
-    if(!touch.axis){
-      if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
-      touch.axis=Math.abs(dx)>Math.abs(dy)*1.05?"x":"y";
-    }
-    if(touch.axis==="x")return; // Native horizontal carousel handles X swipes cleanly
-
-    // Allow internal vertical scroll when a slide overflows a short Telegram WebView
-    const cur=slides[idx];
-    if(canScrollSlide(cur,dy))return;
-
-    // 1:1 finger tracking phase (no CSS transition while finger is down)
-    const dir=dy<0?1:-1;
-    const nextIdx=idx+dir;
-    const hasNext=nextIdx>=0&&nextIdx<slides.length;
-    const damped=hasNext?dy*0.42:dy*0.16;
-
-    if(e.cancelable)e.preventDefault();
-    cur.classList.remove("pt-slide-animating");
-    cur.classList.add("pt-slide-visible");
-    if(dir>0&&hasNext){
-      const nxt=slides[nextIdx];
-      const pct=Math.max(0,100+(dy/Math.max(1,window.innerHeight))*88);
-      const prog=Math.min(1,Math.abs(dy)/Math.max(1,window.innerHeight));
-      cur.style.zIndex="18";
-      cur.style.transform=`translate3d(0, ${-prog*14}%, 0) scale(${1-prog*0.06})`;
-      cur.style.opacity=String(1-prog*0.45);
-      nxt.classList.remove("pt-slide-animating");
-      nxt.classList.add("pt-slide-visible");
-      nxt.style.zIndex="26";
-      nxt.style.transform=`translate3d(0, ${pct}%, 0) scale(1)`;
-      nxt.style.opacity="1";
-    }else if(dir<0&&hasNext){
-      const prv=slides[nextIdx];
-      const prog=Math.min(1,Math.abs(dy)/Math.max(1,window.innerHeight));
-      cur.style.zIndex="26";
-      cur.style.transform=`translate3d(0, ${Math.max(0,dy*0.86)}px, 0) scale(1)`;
-      cur.style.opacity="1";
-      prv.classList.remove("pt-slide-animating");
-      prv.classList.add("pt-slide-visible","pt-slide-receding");
-      prv.style.zIndex="18";
-      prv.style.transform=`translate3d(0, ${(-1+prog)*14}%, 0) scale(${0.94+prog*0.06})`;
-      prv.style.opacity=String(0.35+prog*0.65);
-    }else{
-      cur.style.transform=`translate3d(0, ${damped}px, 0) scale(1)`;
-    }
+    moveGesture(t.clientX,t.clientY,e);
   };
+  const onTouchEnd=()=>{endGesture();setTimeout(()=>{touchActive=false;},350);};
 
-  const onTouchEnd=()=>{
-    if(!touch||!active){touch=null;return;}
-    const {axis,dy,t}=touch;
-    touch=null;
-    if(axis!=="y"||busy||overlayOpen())return;
-    const cur=slides[idx];
-    if(canScrollSlide(cur,dy))return;
-
-    const dt=Math.max(16,Date.now()-t);
-    const vy=dy/dt;
-    const distOk=Math.abs(dy)>=52;
-    const flickOk=Math.abs(vy)>=0.32&&Math.abs(dy)>=22;
-
-    if(dy<0&&(distOk||flickOk)&&idx<slides.length-1){
-      goTo(idx+1);
-    }else if(dy>0&&(distOk||flickOk)&&idx>0){
-      goTo(idx-1);
-    }else{
-      positionSlides(true);
-    }
+  const onMouseDown=e=>{
+    if(touchActive||e.button!==0)return;
+    beginGesture(e.clientX,e.clientY,e.target,true);
   };
+  const onMouseMove=e=>{
+    if(!gesture||!gesture.isMouse)return;
+    moveGesture(e.clientX,e.clientY,e);
+  };
+  const onMouseUp=()=>{if(gesture&&gesture.isMouse)endGesture();};
 
   const onWheel=e=>{
-    if(!active||busy||overlayOpen())return;
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-    if(Math.abs(e.deltaY)<24)return;
-    const now=Date.now();
-    if(now-wheelLock<620)return;
-    const cur=slides[idx];
-    const dy=-e.deltaY;
-    if(canScrollSlide(cur,dy))return;
-    wheelLock=now;
-    if(e.deltaY>0&&idx<slides.length-1)goTo(idx+1);
-    else if(e.deltaY<0&&idx>0)goTo(idx-1);
+    if(!active||overlayOpen())return;
+    const now=performance.now();
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)+4){
+      const hCtrl=findHCtrl(e.target);
+      if(hCtrl && now-hWheelLockT>240){
+        hWheelLockT=now;
+        hCtrl.goTo(Math.round(hCtrl.getPos())+(e.deltaX>0?1:-1),false);
+      }
+      return;
+    }
+    if(Math.abs(e.deltaY)<18)return;
+    const cur=slides[clamp(Math.round(vState.pos),0,slides.length-1)];
+    if(canScrollSlide(cur,-e.deltaY))return;
+    if(now-wheelLockT<320)return;
+    wheelLockT=now;
+    const base=Math.round(vState.target);
+    goToSlide(base+(e.deltaY>0?1:-1),0,false);
   };
 
   const teardown=()=>{
     if(!active)return;
     active=false;
+    stopV();
+    if(vCaseTimer){clearTimeout(vCaseTimer);vCaseTimer=0;}
     document.documentElement.classList.remove("pt-deck-mode");
     slides.forEach(s=>{
-      s.classList.remove("pt-deck-slide","pt-slide-visible","pt-slide-current","pt-slide-animating","pt-slide-receding");
+      s.classList.remove("pt-deck-slide","pt-slide-visible","pt-slide-current");
       s.style.cssText="";
-      s.querySelectorAll(".pt-deck-reveal").forEach(el=>el.classList.remove("pt-deck-reveal","pt-deck-reveal-d1","pt-deck-reveal-d2"));
     });
-    slides=[];
-    cleanHorizontal();
-    if(rail){rail.innerHTML="";}
-    if(cue){cue.classList.remove("pt-cue-visible");}
+    revealEls.flat().forEach(el=>{
+      el.classList.remove("pt-deck-reveal");
+      el.style.opacity="";
+      el.style.transform="";
+    });
+    slides=[];revealEls=[];
+    hCtrls.forEach(c=>{try{c&&c.destroy();}catch(_){}});
+    hCtrls=[];
+    if(rail)rail.innerHTML="";
+    railThumb=null;railBtns=[];
+    if(cue)cue.classList.remove("pt-cue-visible");
+    lastCueState="";
   };
 
   const mount=()=>{
@@ -2501,57 +2906,67 @@ Error generating stack: `+a.message+`
     teardown();
     active=true;
     slides=list;
-    idx=0;
+    vState.pos=0;vState.vel=0;vState.target=0;vSettledIdx=0;
     document.documentElement.classList.add("pt-deck-mode");
     ensureChrome();
 
-    slides.forEach((s,sIdx)=>{
+    revealEls=slides.map((s,sIdx)=>{
       s.classList.add("pt-deck-slide");
-      // Subtle cohesive inner entrance markers
+      const arr=[];
       if(sIdx>0){
         const head=s.querySelector("h2")||s.querySelector("header");
-        if(head)head.classList.add("pt-deck-reveal");
+        if(head){head.classList.add("pt-deck-reveal");arr.push(head);}
       }
+      return arr;
     });
 
-    // Horizontal swipe card decks inside Founders, Principles, Cases, Directions
+    const addH=(el,sel,sIdx)=>{
+      const ctrl=createHorizontalTrack(el,sel);
+      if(ctrl){
+        hCtrls.push(ctrl);
+        el.classList.add("pt-deck-reveal");
+        if(revealEls[sIdx])revealEls[sIdx].push(el);
+      }
+    };
+
     const foundersGrid=document.querySelector("section#founders > div.lg\\:hidden > div.grid");
-    if(foundersGrid){
-      foundersGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
-      setupHorizontalTrack(foundersGrid,"article");
-    }
+    if(foundersGrid)addH(foundersGrid,"article",1);
+
     const principlesSec=sections[2];
     if(principlesSec){
       const pGrid=principlesSec.querySelector(".grid.md\\:grid-cols-3");
-      if(pGrid){
-        pGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
-        setupHorizontalTrack(pGrid,null);
-      }
-    }
-    const casesGrid=document.querySelector("section .grid.md\\:grid-cols-2");
-    if(casesGrid&&casesGrid.querySelector(".case-card-motion")){
-      casesGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
-      setupHorizontalTrack(casesGrid,".case-card-motion");
-    }
-    const dirLayout=document.querySelector(".dir-layout");
-    if(dirLayout){
-      dirLayout.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
-      setupHorizontalTrack(dirLayout,".dir-flagship, .dir-secondary-card");
+      if(pGrid)addH(pGrid,null,2);
     }
 
-    // Build right-edge chapter rail
+    const casesGrid=document.querySelector("section .grid.md\\:grid-cols-2");
+    if(casesGrid&&casesGrid.querySelector(".case-card-motion"))addH(casesGrid,".case-card-motion",3);
+
+    const dirLayout=document.querySelector(".dir-layout");
+    if(dirLayout)addH(dirLayout,".dir-flagship, .dir-secondary-card",4);
+
+    // Build right-edge chapter rail with single sliding GPU thumb
     rail.innerHTML="";
     const labels=["Главная","Основатели","Принцип","Кейсы","Форматы","Контакты"];
-    deckDotEls=slides.map((_,i)=>{
+    railBtns=slides.map((_,i)=>{
       const b=document.createElement("button");
       b.type="button";
       b.setAttribute("aria-label",labels[i]||("Экран "+(i+1)));
-      b.addEventListener("click",()=>goTo(i));
+      b.addEventListener("click",()=>goToSlide(i,0,false));
       rail.appendChild(b);
       return b;
     });
+    railThumb=document.createElement("span");
+    railThumb.id="pt-rail-thumb";
+    rail.appendChild(railThumb);
+    requestAnimationFrame(()=>{
+      if(railBtns.length>=2){
+        railStartY=railBtns[0].offsetTop+railBtns[0].offsetHeight/2-7.5;
+        railStep=railBtns[1].offsetTop-railBtns[0].offsetTop;
+      }
+      renderSlides();
+    });
 
-    positionSlides(false);
+    renderSlides();
     window.scrollTo(0,0);
   };
 
@@ -2559,12 +2974,20 @@ Error generating stack: `+a.message+`
   document.addEventListener("touchmove",onTouchMove,{passive:false});
   document.addEventListener("touchend",onTouchEnd,{passive:true});
   document.addEventListener("touchcancel",onTouchEnd,{passive:true});
+  document.addEventListener("mousedown",onMouseDown,{passive:true});
+  window.addEventListener("mousemove",onMouseMove,{passive:false});
+  window.addEventListener("mouseup",onMouseUp,{passive:true});
   window.addEventListener("wheel",onWheel,{passive:true});
   window.addEventListener("hashchange",()=>setTimeout(mount,120));
-  window.addEventListener("resize",()=>setTimeout(mount,180));
-  window.addEventListener("load",()=>setTimeout(mount,220));
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(mount,220));
-  else setTimeout(mount,220);
+  window.addEventListener("resize",()=>{
+    if(!active){mount();return;}
+    if(!isMob()){teardown();return;}
+    hCtrls.forEach(c=>c&&c.measure());
+    renderSlides();
+  });
+  window.addEventListener("load",()=>setTimeout(mount,200));
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(mount,200));
+  else setTimeout(mount,200);
 })();
 
 

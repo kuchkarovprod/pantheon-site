@@ -336,7 +336,8 @@
     border: 1px solid rgba(196, 162, 102, 0.52) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 22px 54px -20px rgba(20, 20, 20, 0.14), 0 0 40px -10px rgba(212, 175, 106, 0.34) !important;
     cursor: pointer;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
+    contain: layout paint;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
   }
   .dir-flagship::before {
     content: "";
@@ -354,7 +355,8 @@
     width: 44%;
     height: 130%;
     background: linear-gradient(90deg, transparent 0%, rgba(255, 252, 240, 0.58) 50%, transparent 100%);
-    transform: translateX(-140%) skewX(-18deg);
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+    will-change: transform, opacity;
     animation: dirFlagshipSheen 7.5s ease-in-out infinite;
     pointer-events: none;
     z-index: 1;
@@ -503,23 +505,21 @@
   }
   .dir-radar-glow-green {
     position: absolute;
-    width: 260px;
-    height: 240px;
-    right: -46px;
-    bottom: -70px;
+    width: 310px;
+    height: 290px;
+    right: -70px;
+    bottom: -95px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(67, 156, 61, 0.22) 0%, rgba(46, 111, 45, 0.10) 44%, transparent 72%);
-    filter: blur(24px);
+    background: radial-gradient(circle, rgba(67, 156, 61, 0.22) 0%, rgba(46, 111, 45, 0.10) 42%, transparent 70%);
   }
   .dir-radar-glow-amber {
     position: absolute;
-    width: 210px;
-    height: 190px;
-    right: 12px;
-    top: -42px;
+    width: 260px;
+    height: 240px;
+    right: -12px;
+    top: -66px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(188, 145, 58, 0.14) 0%, rgba(158, 123, 52, 0.06) 48%, transparent 72%);
-    filter: blur(26px);
+    background: radial-gradient(circle, rgba(188, 145, 58, 0.14) 0%, rgba(158, 123, 52, 0.06) 44%, transparent 70%);
   }
   .dir-radar-smoke {
     position: absolute;
@@ -543,9 +543,9 @@
       inset -10px -12px 24px rgba(72, 168, 66, 0.14),
       inset 6px 8px 14px rgba(255, 255, 255, 0.05),
       0 14px 34px rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(4px);
     overflow: hidden;
-    contain: paint;
+    contain: layout paint;
+    transform: translate3d(0, -50%, 0);
   }
   .dir-orb-ring {
     position: absolute;
@@ -564,6 +564,8 @@
     inset: 0;
     border-radius: 50%;
     background: conic-gradient(from 96deg at 50% 50%, rgba(122, 220, 96, 0.16) 0deg, rgba(122, 220, 96, 0.04) 28deg, transparent 58deg, transparent 360deg);
+    will-change: transform;
+    transform: translateZ(0);
     animation: dirRadarSpin 9s linear infinite;
   }
   .dir-orb-shine {
@@ -624,15 +626,29 @@
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
-    .dir-radar-glow-green {
-      filter: blur(15px);
+    .dir-flagship {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 28px -12px rgba(20, 20, 20, 0.14) !important;
     }
-    .dir-radar-glow-amber {
-      filter: blur(16px);
+    .dir-flagship::after {
+      display: none !important;
+      animation: none !important;
     }
-    .dir-flagship,
-    .dir-secondary-card {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    .dir-radar-card {
+      contain: layout paint;
+      box-shadow: 0 12px 24px -10px rgba(12, 16, 14, 0.18) !important;
+    }
+    .dir-radar-orb {
+      box-shadow: inset 0 0 16px rgba(72, 168, 66, 0.14) !important;
+    }
+    html.pt-deck-mode main section {
+      content-visibility: visible !important;
+    }
+    html.pt-deck-mode .dir-secondary-grid {
+      display: contents !important;
+    }
+    html.pt-deck-mode .dir-flagship,
+    html.pt-deck-mode .dir-secondary-card {
+      transition: none !important;
     }
   }
 </style>

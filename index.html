@@ -702,10 +702,7 @@
      2. DESKTOP & MOBILE RENDERING OPTIMIZATION
      --------------------------------------------------------------- */
   html, body { overflow-x: clip; }
-  main section:not(#top):not(:has(.pt-flow-4)):not(:has(.pt-flagship-badge)) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
+  /* Removed content-visibility:auto to prevent +966px scrollHeight jumps during Lenis smooth scroll */
   section:has(.pt-flow-4),
   section:has(.pt-flagship-badge) {
     contain: none;
@@ -970,17 +967,28 @@
     line-height: 1.08;
   }
   /* Tactile native press feedback (Emil Kowalski design engineering) */
-  .btn-tactile,
+  .btn-tactile {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, border-color 200ms ease;
+  }
   .dir-flagship,
   .dir-secondary-card {
-    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 220ms ease, border-color 200ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
   }
   @media (hover: none), (pointer: coarse) {
     .btn-tactile,
-    .dir-flagship,
-    .dir-secondary-card,
     .pt-flow-4-card {
       transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    }
+    .dir-orb-sweep {
+      animation: none !important;
+      transform: rotate(38deg) translateZ(0);
+    }
+    html.pt-deck-mode .dir-flagship,
+    html.pt-deck-mode .dir-secondary-card,
+    html.pt-deck-mode .dir-flagship:active,
+    html.pt-deck-mode .dir-secondary-card:active {
+      transition: none !important;
+      transform: none !important;
     }
   }
   .btn-tactile:active,
@@ -1686,7 +1694,7 @@
     .pt-h-dot::before {
       content: "";
       position: absolute;
-      inset: -14px -8px;
+      inset: -14px -4px;
     }
 
     /* Right-edge vertical chapter indicator rail with continuous GPU thumb */
@@ -2692,8 +2700,9 @@ Error generating stack: `+a.message+`
         s.classList.toggle("pt-slide-current",isCurr);
         s.style.pointerEvents=absD<0.35?"auto":"none";
         if(d>=0){
+          const dy=d<0.002?0:d*100;
           s.style.zIndex="24";
-          s.style.transform=`translate3d(0, ${(d*100).toFixed(3)}%, 0) scale(1)`;
+          s.style.transform=`translate3d(0, ${dy.toFixed(3)}%, 0) scale(1)`;
           s.style.opacity="1";
         }else{
           const rec=clamp(-d,0,1.1);

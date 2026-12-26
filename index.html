@@ -627,7 +627,10 @@
       -webkit-backdrop-filter: none;
     }
     .dir-flagship {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 28px -12px rgba(20, 20, 20, 0.14) !important;
+      box-shadow: 0 8px 20px -10px rgba(20, 20, 20, 0.12) !important;
+    }
+    .dir-hairline-circle {
+      display: none !important;
     }
     .dir-flagship::after {
       display: none !important;
@@ -1590,10 +1593,9 @@
       margin: 0 !important;
       visibility: visible;
       transform-origin: center center;
-      transform: none !important;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      will-change: translate, scale, rotate, opacity;
+      will-change: transform, opacity;
       transition: none !important;
     }
     html.pt-deck-mode .pt-h-track .case-card-motion.pt-mobile-active {
@@ -2374,7 +2376,7 @@ Error generating stack: `+a.message+`
       const isCase=el.classList.contains("case-card-motion");
       const cover=isCase?el.querySelector("div.relative.z-10 > div.relative.w-full.overflow-hidden > img"):null;
       const metrics=isCase?el.querySelector(".grid-cols-3"):null;
-      return {el,cover,metrics,isCase,z:-1,rel:0,idx:i,appliedOp:"1"};
+      return {el,cover,metrics,isCase,z:-1,rel:0,idx:i,appliedOp:"1",vis:"",pe:""};
     });
 
     const dots=document.createElement("div");
@@ -2396,45 +2398,43 @@ Error generating stack: `+a.message+`
     const state={pos:0,vel:0,target:0};
     let raf=0, lastT=0, lastActive=0, writingStyle=false;
 
+    let dragRaf=0;
     const render=()=>{
+      dragRaf=0;
       const pos=state.pos;
       const activeIdx=modIdx(pos,n);
       writingStyle=true;
-      metas.forEach((m,i)=>{
+      for(let i=0;i<metas.length;i++){
+        const m=metas[i];
         const rel=looping?wrapRel(i-pos,n):(i-pos);
         m.rel=rel;
         const absR=Math.abs(rel);
         const focus=Math.max(0,1-absR);
         const x=centerX+rel*stride;
-        const y=Math.min(1.4,absR)*9;
-        const sc=1-Math.min(1.25,absR)*0.082;
-        const rot=clamp(rel*-1.35,-2.4,2.4);
-        const op=(absR>1.48?0:clamp(1-absR*0.36,0,1)).toFixed(3);
+        const y=Math.min(1.4,absR)*8;
+        const sc=1-Math.min(1.25,absR)*0.072;
+        const op=(absR>1.55?0:clamp(1-absR*0.34,0,1)).toFixed(3);
         const z=Math.round(30-absR*8);
+        const vis=absR>2.15?"hidden":"visible";
+        const pe=absR>1.15?"none":"auto";
 
-        // Use individual CSS transform properties so Framer Motion's inline `transform` cannot overwrite carousel position
-        m.el.style.translate=`${x.toFixed(2)}px ${y.toFixed(2)}px`;
-        m.el.style.scale=sc.toFixed(4);
-        m.el.style.rotate=`${rot.toFixed(2)}deg`;
-        m.appliedOp=op;
-        m.el.style.opacity=op;
-        m.el.style.visibility=absR>2.15?"hidden":"visible";
+        // Single GPU-composited 3D transform (WebKit 120Hz fast-path, zero rotation subpixel jitter)
+        m.el.style.transform=`translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+        if(m.appliedOp!==op){m.appliedOp=op;m.el.style.opacity=op;}
+        if(m.vis!==vis){m.vis=vis;m.el.style.visibility=vis;}
         if(m.z!==z){m.z=z;m.el.style.zIndex=String(z);}
-        m.el.style.pointerEvents=absR>1.15?"none":"auto";
+        if(m.pe!==pe){m.pe=pe;m.el.style.pointerEvents=pe;}
 
         if(m.cover){
           const clRel=clamp(rel,-1.4,1.4);
-          const px=clRel*-11;
-          const imgSc=1.0+Math.min(1,absR)*0.055;
-          m.cover.style.transform=`translate3d(${px.toFixed(2)}px, 0, 0) scale(${imgSc.toFixed(4)})`;
+          const px=clRel*-9;
+          m.cover.style.transform=`translate3d(${px.toFixed(1)}px, 0, 0)`;
         }
         if(m.metrics){
-          const mo=0.34+focus*0.66;
-          const my=(1-focus)*6;
-          m.metrics.style.opacity=mo.toFixed(3);
-          m.metrics.style.transform=`translate3d(0, ${my.toFixed(2)}px, 0)`;
+          const mo=(0.38+focus*0.62).toFixed(3);
+          m.metrics.style.opacity=mo;
         }
-      });
+      }
       writingStyle=false;
 
       dotBtns.forEach((b,i)=>{
@@ -2462,6 +2462,7 @@ Error generating stack: `+a.message+`
 
     const stop=()=>{
       if(raf){cancelAnimationFrame(raf);raf=0;}
+      if(dragRaf){cancelAnimationFrame(dragRaf);dragRaf=0;}
       state.vel=0;
     };
 
@@ -2501,7 +2502,7 @@ Error generating stack: `+a.message+`
         else if(rawPos>n-1)state.pos=(n-1)+(rawPos-(n-1))*0.26;
         else state.pos=rawPos;
       }
-      render();
+      if(!dragRaf)dragRaf=requestAnimationFrame(render);
     };
 
     const release=(velCardsPerSec,dxPx,startHPos)=>{
@@ -2574,7 +2575,7 @@ Error generating stack: `+a.message+`
       }
       writingStyle=false;
     });
-    metas.forEach(m=>moObs.observe(m.el,{attributes:true,attributeFilter:["style"]}));
+    metas.forEach(m=>{if(m.isCase)moObs.observe(m.el,{attributes:true,attributeFilter:["style"]});});
 
     // Re-measure when images/fonts finish loading
     let ro=null;

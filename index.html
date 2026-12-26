@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#FAF9F6" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>PANTHEON — Творческая студия</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF9F6' font-family='Arial,sans-serif' font-weight='700' font-size='36'%3EP%3C/text%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pantheonprod.pro/" />
     <meta property="og:site_name" content="PANTHEON" />
@@ -26,7 +27,7 @@
     <style id="custom-fonts-override">
       @font-face {
         font-family: 'Bebas Bold';
-        src: url('./fonts/bebasneuecyrillic.woff2') format('woff2'), url('./fonts/bebasneuecyrillic.ttf') format('truetype');
+        src: url('./fonts/bebasneuecyrillic.woff2?v=2') format('woff2'), url('./fonts/bebasneuecyrillic.ttf?v=2') format('truetype');
         font-weight: 400;
         font-style: normal;
         font-display: swap;
@@ -257,7 +258,7 @@
     will-change: transform, opacity;
   }
 </style>
-<link rel="preload" as="font" href="./fonts/bebasneuecyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="./fonts/bebasneuecyrillic.woff2?v=2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="./fonts/Manrope.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="./covers/pantheon-hero.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./covers/pavel-cutout.webp?v=4">
@@ -963,32 +964,36 @@
     section#top {
       min-height: 100svh;
       padding-top: calc(82px + env(safe-area-inset-top));
-      padding-bottom: 16svh;
+      padding-bottom: 18svh;
       justify-content: center;
     }
     section#top > div.z-10 {
-      height: 36svh !important;
+      height: clamp(190px, 31svh, 285px) !important;
     }
     section#top .portrait-shadow-left {
       height: 100% !important;
       translate: none !important;
-      transform: translate3d(-44%, 0, 0);
+      transform: translate3d(-12%, 0, 0);
     }
     section#top .portrait-shadow-right {
       height: 100% !important;
       translate: none !important;
-      transform: translate3d(44%, 0, 0);
+      transform: translate3d(12%, 0, 0);
     }
     section#top > div.my-auto {
       margin-top: 0;
       margin-bottom: 0;
     }
     section#top .liquid-glass {
-      padding: 36px 22px 42px;
+      padding: 34px 20px 40px;
       border-radius: 2rem;
       min-height: auto !important;
+      isolation: isolate;
       backdrop-filter: blur(14px) saturate(165%) !important;
       -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+    }
+    section#top h1 {
+      padding-inline: 10px;
     }
     section#top .liquid-glass a.rounded-full,
     section#top .liquid-glass button.rounded-full {
@@ -1126,6 +1131,540 @@
     .dir-flagship::after,
     .dir-orb-sweep {
       display: none !important;
+    }
+  }
+</style>
+<style id="pt-webkit-corners-and-mobile-deck">
+  /* ---------------------------------------------------------------
+     6. WEBKIT / iOS SAFARI & TELEGRAM WEBVIEW ROUNDED CORNER FIX
+        Eliminates sharp 90deg corners leaking from blur(), mask-image
+        and translateZ(0) layers inside rounded cards while keeping
+        outer drop-shadows intact.
+     --------------------------------------------------------------- */
+  :root {
+    --pt-case-radius: 2rem;
+    --pt-dir-radius: 1.85rem;
+  }
+  .case-card-motion {
+    border-radius: var(--pt-case-radius) !important;
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .case-card-motion > img[aria-hidden="true"] {
+    inset: -20px !important;
+    width: calc(100% + 40px) !important;
+    height: calc(100% + 40px) !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: translateZ(0) !important;
+    filter: blur(22px) saturate(1.18) !important;
+    border-radius: var(--pt-case-radius) !important;
+    clip-path: inset(20px round calc(var(--pt-case-radius) - 1px)) !important;
+    -webkit-clip-path: inset(20px round calc(var(--pt-case-radius) - 1px)) !important;
+  }
+  .case-card-motion > div[aria-hidden="true"],
+  .case-card-motion > .pt-card-sheen,
+  .case-card-motion > .pt-card-sheen-sweep {
+    border-radius: calc(var(--pt-case-radius) - 1px) !important;
+    clip-path: inset(0 round calc(var(--pt-case-radius) - 1px)) !important;
+    -webkit-clip-path: inset(0 round calc(var(--pt-case-radius) - 1px)) !important;
+  }
+  .case-card-motion > div.relative.z-10 > div.relative.w-full.overflow-hidden {
+    border-radius: calc(var(--pt-case-radius) - 1px) calc(var(--pt-case-radius) - 1px) 0 0 !important;
+    clip-path: inset(0 round calc(var(--pt-case-radius) - 1px) calc(var(--pt-case-radius) - 1px) 0 0) !important;
+    -webkit-clip-path: inset(0 round calc(var(--pt-case-radius) - 1px) calc(var(--pt-case-radius) - 1px) 0 0) !important;
+    transform: translateZ(0);
+  }
+  .dir-flagship,
+  .dir-secondary-card,
+  .pt-flow-4-card,
+  .pt-snake-card,
+  .surface-ivory,
+  .surface-obsidian {
+    isolation: isolate;
+  }
+  .dir-flagship {
+    border-radius: var(--pt-dir-radius);
+  }
+  .dir-radar-bg {
+    border-radius: inherit;
+    clip-path: inset(0 round calc(1.75rem - 1px));
+    -webkit-clip-path: inset(0 round calc(1.75rem - 1px));
+  }
+  @media (max-width: 767px) {
+    :root {
+      --pt-case-radius: 1.75rem;
+      --pt-dir-radius: 1.75rem;
+    }
+    .dir-radar-bg {
+      clip-path: inset(0 round calc(1.65rem - 1px));
+      -webkit-clip-path: inset(0 round calc(1.65rem - 1px));
+    }
+    /* Keep mobile header consistently visible instead of jumping mid-swipe */
+    header.fixed.pt-header-hidden {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      pointer-events: auto !important;
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     7. MOBILE FULL-SCREEN SWIPE DECK (Home #/ on viewports < 768px)
+        One swipe = one cohesive, GPU-composited slide transition.
+        Horizontal swipe decks for Founders, Principles, Cases, Directions.
+     --------------------------------------------------------------- */
+  @media (max-width: 767px) {
+    html.pt-deck-mode,
+    html.pt-deck-mode body {
+      height: 100% !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      background-color: #FAF9F6 !important;
+    }
+    html.pt-deck-mode #pt-progress {
+      display: none !important;
+    }
+    html.pt-deck-mode main {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+    html.pt-deck-mode main > div {
+      position: static !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    html.pt-deck-mode main > div > section,
+    html.pt-deck-mode footer {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      content-visibility: visible !important;
+      contain: layout style !important;
+      background-color: #FAF9F6;
+      margin: 0 !important;
+      border-top: none !important;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 100%, 0);
+      will-change: transform, opacity;
+      scrollbar-width: none;
+      border-radius: 0;
+    }
+    html.pt-deck-mode main > div > section::-webkit-scrollbar,
+    html.pt-deck-mode footer::-webkit-scrollbar {
+      display: none;
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-visible {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-animating {
+      transition: transform 0.56s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.56s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-receding {
+      border-radius: 28px;
+      overflow: hidden !important;
+    }
+
+    /* Slide-level cohesive entrance choreography on active slide */
+    html.pt-deck-mode .pt-deck-slide .pt-deck-reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal-d1 {
+      transition-delay: 0.08s;
+    }
+    html.pt-deck-mode .pt-deck-slide.pt-slide-current .pt-deck-reveal-d2 {
+      transition-delay: 0.16s;
+    }
+
+    /* Compact, centered slide layouts tailored for Telegram iOS & mobile */
+    html.pt-deck-mode section#top {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center !important;
+      align-items: center;
+      padding: calc(74px + env(safe-area-inset-top)) 16px calc(22svh + env(safe-area-inset-bottom)) !important;
+    }
+    html.pt-deck-mode section#top > div.z-10 {
+      height: clamp(175px, 28svh, 275px) !important;
+    }
+    html.pt-deck-mode section#top .portrait-shadow-left {
+      transform: translate3d(-10%, 0, 0) !important;
+      opacity: 1 !important;
+    }
+    html.pt-deck-mode section#top .portrait-shadow-right {
+      transform: translate3d(10%, 0, 0) !important;
+      opacity: 1 !important;
+    }
+
+    /* Common content slide vertical rhythm */
+    html.pt-deck-mode main > div > section:not(#top) {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: safe center;
+      padding: calc(82px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom)) !important;
+    }
+    html.pt-deck-mode section#founders > div.lg\:hidden {
+      padding: 0 0 4px !important;
+      margin: 0 !important;
+      width: 100%;
+      max-width: none;
+    }
+    html.pt-deck-mode section#founders > div.lg\:hidden > div:first-child {
+      padding: 0 22px;
+      margin-bottom: 14px !important;
+    }
+    html.pt-deck-mode section#founders > div.lg\:hidden h2 {
+      font-size: clamp(1.95rem, 8.6vw, 2.55rem) !important;
+      line-height: 1.02 !important;
+    }
+    html.pt-deck-mode section#founders .portrait-cutout {
+      height: clamp(150px, 26svh, 220px) !important;
+    }
+    html.pt-deck-mode section#founders .surface-ivory,
+    html.pt-deck-mode section#founders .surface-obsidian {
+      padding: 18px 20px !important;
+      border-radius: 1.75rem !important;
+    }
+    html.pt-deck-mode section#founders article h3 {
+      font-size: 1.45rem !important;
+      margin-top: 6px !important;
+    }
+    html.pt-deck-mode section#founders article p.mt-3 {
+      margin-top: 8px !important;
+      font-size: 13px !important;
+      line-height: 1.48 !important;
+    }
+
+    /* Principles slide */
+    html.pt-deck-mode section.bg-\[\#FFFFFF\]:not(:has(.dir-layout)) {
+      background-color: #FFFFFF !important;
+    }
+    html.pt-deck-mode section.bg-\[\#FFFFFF\]:not(:has(.dir-layout)) > div.relative.z-10 {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+    }
+    html.pt-deck-mode section.bg-\[\#FFFFFF\]:not(:has(.dir-layout)) > div.relative.z-10 > div:first-child {
+      padding: 0 22px 16px !important;
+      margin: 0 18px 18px !important;
+      gap: 10px !important;
+    }
+    html.pt-deck-mode section.bg-\[\#FFFFFF\]:not(:has(.dir-layout)) h2 {
+      font-size: clamp(1.85rem, 7.6vw, 2.45rem) !important;
+      line-height: 1.05 !important;
+    }
+    html.pt-deck-mode section.bg-\[\#FFFFFF\]:not(:has(.dir-layout)) .surface-alabaster {
+      padding: 26px 24px !important;
+      min-height: clamp(190px, 31svh, 250px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 1.75rem !important;
+    }
+
+    /* Cases slide */
+    html.pt-deck-mode section:has(.case-card-motion) > div.relative.z-10 {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+    }
+    html.pt-deck-mode section:has(.case-card-motion) > div.relative.z-10 > div:first-child {
+      padding: 0 22px 12px !important;
+      margin: 0 !important;
+      border-bottom: none !important;
+      gap: 10px !important;
+    }
+    html.pt-deck-mode section:has(.case-card-motion) h2 {
+      font-size: clamp(1.85rem, 7.8vw, 2.35rem) !important;
+      line-height: 1.04 !important;
+    }
+    html.pt-deck-mode section:has(.case-card-motion) > div.relative.z-10 > div:first-child button {
+      padding: 10px 18px !important;
+      min-height: 44px;
+      font-size: 11px !important;
+    }
+    html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child {
+      padding: 12px 20px 0 20px !important;
+    }
+    html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child h3 {
+      font-size: clamp(1.18rem, 4.9vw, 1.38rem) !important;
+      line-height: 1.18 !important;
+    }
+    html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child p {
+      font-size: 12.5px !important;
+      line-height: 1.44 !important;
+      margin-top: 8px !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    html.pt-deck-mode .case-card-motion > div.relative.z-10:last-child {
+      margin: 14px 20px 18px 20px !important;
+      padding-top: 12px !important;
+    }
+    html.pt-deck-mode .case-card-motion .grid-cols-3 p.font-serif-editorial {
+      font-size: 1.16rem !important;
+    }
+    html.pt-deck-mode .case-card-motion .grid-cols-3 p:last-child {
+      font-size: 10px !important;
+      line-height: 1.25 !important;
+    }
+    html.pt-deck-mode .case-card-motion > div.relative.z-10:last-child > div.mt-6 {
+      margin-top: 14px !important;
+    }
+
+    /* Directions slide */
+    html.pt-deck-mode section:has(.dir-layout) {
+      background-color: #FFFFFF !important;
+    }
+    html.pt-deck-mode section:has(.dir-layout) > div.mx-auto {
+      width: 100%;
+      max-width: none;
+      padding: 0;
+    }
+    html.pt-deck-mode section:has(.dir-layout) > div.mx-auto > div:first-child {
+      padding: 0 22px;
+      margin-bottom: 18px !important;
+    }
+    html.pt-deck-mode section:has(.dir-layout) h2 {
+      font-size: clamp(1.85rem, 7.8vw, 2.35rem) !important;
+      line-height: 1.05 !important;
+    }
+    html.pt-deck-mode section:has(.dir-layout) .dir-flagship,
+    html.pt-deck-mode section:has(.dir-layout) .dir-secondary-card {
+      min-height: clamp(270px, 42svh, 360px) !important;
+      border-radius: 1.75rem !important;
+      padding: 24px 22px !important;
+    }
+
+    /* Footer closing slide */
+    html.pt-deck-mode footer {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      background-color: #FFFFFF !important;
+      padding: calc(76px + env(safe-area-inset-top)) 20px calc(68px + env(safe-area-inset-bottom)) !important;
+    }
+    html.pt-deck-mode footer > div {
+      width: 100%;
+    }
+    html.pt-deck-mode footer > div > div:first-child {
+      padding-bottom: 24px !important;
+      gap: 20px !important;
+    }
+    html.pt-deck-mode footer h2 {
+      font-size: clamp(1.95rem, 8.2vw, 2.55rem) !important;
+    }
+
+    /* Horizontal swipe card deck tracks */
+    html.pt-deck-mode .pt-h-track {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      gap: 14px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+      padding: 8px 9vw 16px !important;
+      margin: 0 !important;
+      scrollbar-width: none;
+    }
+    html.pt-deck-mode .pt-h-track::-webkit-scrollbar {
+      display: none;
+    }
+    html.pt-deck-mode .pt-h-track .pt-h-card {
+      flex: 0 0 82vw !important;
+      width: 82vw !important;
+      max-width: 82vw !important;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      opacity: 0.66 !important;
+      transform: scale(0.93) translateZ(0) !important;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, box-shadow 0.36s ease !important;
+      visibility: visible !important;
+      margin: 0 !important;
+    }
+    html.pt-deck-mode .pt-h-track .pt-h-card.pt-h-active {
+      opacity: 1 !important;
+      transform: scale(1) translateZ(0) !important;
+    }
+    html.pt-deck-mode .pt-h-track > .dir-secondary-grid {
+      display: contents !important;
+    }
+
+    /* Extra compact rhythm for short Telegram iOS / in-app browser heights (<= 740px) */
+    @media (max-height: 740px) {
+      html.pt-deck-mode main > div > section:not(#top) {
+        padding-top: calc(78px + env(safe-area-inset-top)) !important;
+        padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+      }
+      html.pt-deck-mode section:has(.case-card-motion) > div.relative.z-10 > div:first-child {
+        padding: 0 22px 8px !important;
+        gap: 6px !important;
+      }
+      html.pt-deck-mode section:has(.case-card-motion) h2 {
+        font-size: 1.7rem !important;
+        margin-top: 2px !important;
+      }
+      html.pt-deck-mode section:has(.case-card-motion) > div.relative.z-10 > div:first-child button {
+        padding: 6px 16px !important;
+        min-height: 36px !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10 > div.relative.w-full.overflow-hidden {
+        aspect-ratio: 16 / 6.8 !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child {
+        padding: 8px 18px 0 18px !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child h3 {
+        font-size: 1.08rem !important;
+        line-height: 1.16 !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10 > div:last-child p {
+        -webkit-line-clamp: 2 !important;
+        margin-top: 5px !important;
+        font-size: 12px !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10:last-child {
+        margin: 10px 18px 14px 18px !important;
+        padding-top: 10px !important;
+      }
+      html.pt-deck-mode .case-card-motion > div.relative.z-10:last-child > div.mt-6 {
+        margin-top: 10px !important;
+      }
+      html.pt-deck-mode section#founders .portrait-cutout {
+        height: 145px !important;
+      }
+      html.pt-deck-mode section:has(.dir-layout) .dir-flagship,
+      html.pt-deck-mode section:has(.dir-layout) .dir-secondary-card {
+        min-height: 250px !important;
+      }
+    }
+
+    /* Horizontal swipe indicator dots */
+    .pt-h-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 6px;
+      padding: 4px 0;
+    }
+    .pt-h-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(20, 20, 20, 0.22);
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+      cursor: pointer;
+    }
+    .pt-h-dot.pt-dot-active {
+      width: 22px;
+      background: #141414;
+    }
+
+    /* Right-edge vertical chapter indicator rail */
+    #pt-deck-rail {
+      position: fixed;
+      right: max(6px, env(safe-area-inset-right));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+      border-radius: 999px;
+      background: rgba(250, 249, 246, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+    }
+    html.pt-deck-mode #pt-deck-rail {
+      display: flex;
+    }
+    #pt-deck-rail button {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(20, 20, 20, 0.24);
+      transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    #pt-deck-rail button::before {
+      content: "";
+      position: absolute;
+      inset: -6px -10px;
+    }
+    #pt-deck-rail button.pt-rail-active {
+      height: 20px;
+      background: #141414;
+    }
+
+    /* Hero bottom swipe cue & footer back-to-top pill */
+    #pt-deck-cue {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, calc(12px + env(safe-area-inset-bottom)));
+      transform: translateX(-50%);
+      z-index: 88;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      min-height: 44px;
+      border-radius: 999px;
+      background: rgba(250, 249, 246, 0.86);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      color: #141414;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px -12px rgba(20, 20, 20, 0.24);
+      cursor: pointer;
+      animation: ptCueFloat 2.4s ease-in-out infinite;
+    }
+    html.pt-deck-mode #pt-deck-cue.pt-cue-visible {
+      display: inline-flex;
+    }
+    @keyframes ptCueFloat {
+      0%, 100% { transform: translate3d(-50%, 0, 0); }
+      50% { transform: translate3d(-50%, -5px, 0); }
     }
   }
 </style>
@@ -1306,20 +1845,17 @@ Error generating stack: `+a.message+`
       }
       lastY=y;
     }
-    // Hero Parallax (lighter gentle factor on mobile, skipped for reduced-motion)
+    // Hero Parallax (desktop only; mobile uses clean swipe deck so drop-shadow images never jank)
     if(!reducedMotion && y<=vh*1.35){
       const isMob=(window.innerWidth||1024)<768;
-      const bg=document.querySelector("img[alt=\"Античный Пантеон\"]");
-      if(bg){bg.style.transform=`translate3d(0, ${y*(isMob?0.10:0.20)}px, 0) scale(${1+y*0.00012})`;}
-      const p=Math.min(1, y/(vh*0.85));
-      const leftP=document.querySelector(".portrait-shadow-left");
-      const rightP=document.querySelector(".portrait-shadow-right");
       if(!isMob){
+        const bg=document.querySelector("img[alt=\"Античный Пантеон\"]");
+        if(bg){bg.style.transform=`translate3d(0, ${y*0.20}px, 0) scale(${1+y*0.00012})`;}
+        const p=Math.min(1, y/(vh*0.85));
+        const leftP=document.querySelector(".portrait-shadow-left");
+        const rightP=document.querySelector(".portrait-shadow-right");
         if(leftP){leftP.style.transform=`translate3d(${-y*0.12}px, ${y*0.06}px, 0)`;leftP.style.opacity=String(Math.max(0.15, 1-p*0.85));}
         if(rightP){rightP.style.transform=`translate3d(${y*0.12}px, ${y*0.06}px, 0)`;rightP.style.opacity=String(Math.max(0.15, 1-p*0.85));}
-      }else{
-        if(leftP){leftP.style.transform=`translate3d(-44%, ${y*0.04}px, 0)`;leftP.style.opacity=String(Math.max(0.32, 1-p*0.68));}
-        if(rightP){rightP.style.transform=`translate3d(44%, ${y*0.04}px, 0)`;rightP.style.opacity=String(Math.max(0.32, 1-p*0.68));}
       }
     }
   };
@@ -1575,6 +2111,460 @@ Error generating stack: `+a.message+`
   window.addEventListener("hashchange",()=>setTimeout(scanAnimations,260));
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(scanAnimations,120));
   else setTimeout(scanAnimations,120);
+})();
+
+;(function __pantheonMobileDeck(){
+  if(typeof window==="undefined")return;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reducedMotion)return;
+
+  const isHome=()=>!location.hash||location.hash==="#"||location.hash==="#/"||location.hash.startsWith("#/?");
+  const isMob=()=>(window.innerWidth||1024)<768;
+  const overlayOpen=()=>{
+    if(document.querySelector(".pt-contact-modal"))return true;
+    const menu=document.querySelector("header.fixed > .liquid-glass");
+    return Boolean(menu && menu.offsetParent!==null);
+  };
+
+  let active=false;
+  let slides=[];
+  let idx=0;
+  let busy=false;
+  let touch=null;
+  let wheelLock=0;
+  let rail=null;
+  let cue=null;
+  let deckDotEls=[];
+  let hCleanup=[];
+
+  const cleanHorizontal=()=>{
+    hCleanup.forEach(fn=>{try{fn();}catch(_){}});
+    hCleanup=[];
+    document.querySelectorAll(".pt-h-dots").forEach(el=>el.remove());
+    document.querySelectorAll(".pt-h-track").forEach(el=>{
+      el.classList.remove("pt-h-track");
+    });
+    document.querySelectorAll(".pt-h-card").forEach(el=>{
+      el.classList.remove("pt-h-card","pt-h-active");
+    });
+  };
+
+  const setupHorizontalTrack=(track, itemSelector, dotTheme)=>{
+    if(!track)return;
+    // Collect direct cards (note: for Directions, .dir-secondary-grid uses display:contents)
+    let items=[];
+    if(itemSelector){
+      items=Array.from(track.querySelectorAll(itemSelector));
+    }else{
+      items=Array.from(track.children);
+    }
+    if(items.length<2)return;
+    track.classList.add("pt-h-track");
+    items.forEach((it,i)=>{
+      it.classList.add("pt-h-card");
+      it.classList.toggle("pt-h-active",i===0);
+    });
+
+    // Dots bar placed after track (inside same parent container)
+    const dots=document.createElement("div");
+    dots.className="pt-h-dots";
+    const dotBtns=items.map((it,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="pt-h-dot"+(i===0?" pt-dot-active":"");
+      b.setAttribute("aria-label","Карточка "+(i+1)+" из "+items.length);
+      b.addEventListener("click",e=>{
+        e.stopPropagation();
+        const target=it;
+        const left=target.offsetLeft - (track.clientWidth - target.offsetWidth)/2;
+        track.scrollTo({left:Math.max(0,left),behavior:"smooth"});
+      });
+      dots.appendChild(b);
+      return b;
+    });
+    track.insertAdjacentElement("afterend",dots);
+
+    let lastActive=0;
+    const activateCard=newIdx=>{
+      if(newIdx<0||newIdx>=items.length)return;
+      items.forEach((it,i)=>{
+        const isA=i===newIdx;
+        it.classList.toggle("pt-h-active",isA);
+        if(it.classList.contains("case-card-motion")){
+          if(isA){
+            it.classList.remove("pt-mobile-active");
+            void it.offsetWidth;
+            it.classList.add("pt-mobile-active");
+            const nums=it._ptNums||[];
+            const g=window.gsap;
+            if(g&&nums.length){
+              nums.forEach((n,k)=>{
+                const orig=n.dataset.ptOrig;if(!orig)return;
+                const m=orig.trim().match(/^([^\d]*)(\d[\d\s]*(?:[.,]\d+)?)(.*)$/);
+                if(!m)return;
+                const hasSp=/\s/.test(m[2]), hasCm=m[2].includes(","), dec=(m[2].split(/[.,]/)[1]||"").length;
+                const val=parseFloat(m[2].replace(/\s+/g,"").replace(",","."));
+                if(isNaN(val)||val<=1)return;
+                if(n._ptTween)n._ptTween.kill();
+                const obj={v:val*0.35};
+                n._ptTween=g.to(obj,{v:val,duration:.54,delay:k*0.04,ease:"power3.out",onUpdate:()=>{
+                  let s=dec>0?obj.v.toFixed(dec):String(Math.round(obj.v));
+                  if(hasSp){const p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");s=p.join(".");}
+                  if(hasCm)s=s.replace(".",",");
+                  n.textContent=m[1]+s+m[3];
+                },onComplete:()=>{n.textContent=orig;}});
+              });
+            }
+          }else{
+            it.classList.remove("pt-mobile-active");
+          }
+        }
+      });
+      dotBtns.forEach((b,i)=>b.classList.toggle("pt-dot-active",i===newIdx));
+    };
+
+    let raf=0;
+    const onScroll=()=>{
+      if(raf)return;
+      raf=requestAnimationFrame(()=>{
+        raf=0;
+        const center=track.scrollLeft+track.clientWidth/2;
+        let best=0,bestD=Infinity;
+        items.forEach((it,i)=>{
+          const ic=it.offsetLeft+it.offsetWidth/2;
+          const d=Math.abs(ic-center);
+          if(d<bestD){bestD=d;best=i;}
+        });
+        if(best!==lastActive){
+          lastActive=best;
+          activateCard(best);
+        }
+      });
+    };
+    track.addEventListener("scroll",onScroll,{passive:true});
+    hCleanup.push(()=>{track.removeEventListener("scroll",onScroll);if(raf)cancelAnimationFrame(raf);});
+  };
+
+  const ensureChrome=()=>{
+    if(!rail){
+      rail=document.createElement("nav");
+      rail.id="pt-deck-rail";
+      rail.setAttribute("aria-label","Разделы страницы");
+      document.body.appendChild(rail);
+    }
+    if(!cue){
+      cue=document.createElement("button");
+      cue.id="pt-deck-cue";
+      cue.type="button";
+      cue.addEventListener("click",()=>{
+        if(idx<slides.length-1)goTo(idx+1);
+        else goTo(0);
+      });
+      document.body.appendChild(cue);
+    }
+  };
+
+  const updateChrome=()=>{
+    if(!rail||!cue)return;
+    deckDotEls.forEach((b,i)=>b.classList.toggle("pt-rail-active",i===idx));
+    if(idx===0){
+      cue.innerHTML='<span>Свайп вверх</span><span aria-hidden="true">↑</span>';
+      cue.classList.add("pt-cue-visible");
+    }else if(idx===slides.length-1){
+      cue.innerHTML='<span aria-hidden="true">↑</span><span>В начало</span>';
+      cue.classList.add("pt-cue-visible");
+    }else{
+      cue.classList.remove("pt-cue-visible");
+    }
+  };
+
+  const positionSlides=(animate=false)=>{
+    slides.forEach((s,i)=>{
+      s.classList.toggle("pt-slide-animating",animate);
+      s.classList.remove("pt-slide-visible","pt-slide-current","pt-slide-receding");
+      if(i===idx){
+        s.classList.add("pt-slide-visible","pt-slide-current");
+        s.style.zIndex="20";
+        s.style.transform="translate3d(0, 0%, 0) scale(1)";
+        s.style.opacity="1";
+        // Trigger active case card sheen/counters when landing on Cases slide
+        const actCase=s.querySelector(".case-card-motion.pt-h-active");
+        if(actCase&&animate){
+          setTimeout(()=>{
+            actCase.classList.remove("pt-mobile-active");
+            void actCase.offsetWidth;
+            actCase.classList.add("pt-mobile-active");
+          },240);
+        }
+      }else if(i<idx){
+        s.style.zIndex="10";
+        s.style.transform="translate3d(0, -16%, 0) scale(0.93)";
+        s.style.opacity="0";
+        s.classList.add("pt-slide-receding");
+      }else{
+        s.style.zIndex="25";
+        s.style.transform="translate3d(0, 100%, 0) scale(1)";
+        s.style.opacity="1";
+      }
+    });
+    updateChrome();
+  };
+
+  const goTo=(targetIdx)=>{
+    if(!active||busy)return;
+    const clamped=Math.max(0,Math.min(slides.length-1,targetIdx));
+    if(clamped===idx){
+      positionSlides(true);
+      return;
+    }
+    busy=true;
+    const prev=idx;
+    const dir=clamped>prev?1:-1;
+    idx=clamped;
+
+    // Make both outgoing and incoming slides visible during unified transition
+    slides.forEach((s,i)=>{
+      s.classList.toggle("pt-slide-animating",true);
+      s.classList.remove("pt-slide-visible","pt-slide-current","pt-slide-receding");
+      if(i===idx){
+        s.classList.add("pt-slide-visible","pt-slide-current");
+        s.scrollTop=0;
+        s.style.zIndex=dir>0?"26":"22";
+        s.style.transform="translate3d(0, 0%, 0) scale(1)";
+        s.style.opacity="1";
+      }else if(i===prev){
+        s.classList.add("pt-slide-visible","pt-slide-receding");
+        s.style.zIndex=dir>0?"18":"26";
+        s.style.transform=dir>0?"translate3d(0, -16%, 0) scale(0.93)":"translate3d(0, 100%, 0) scale(1)";
+        s.style.opacity=dir>0?"0.22":"1";
+      }else if(i<idx){
+        s.style.zIndex="5";
+        s.style.transform="translate3d(0, -16%, 0) scale(0.93)";
+        s.style.opacity="0";
+      }else{
+        s.style.zIndex="28";
+        s.style.transform="translate3d(0, 100%, 0) scale(1)";
+        s.style.opacity="1";
+      }
+    });
+    updateChrome();
+
+    const landed=slides[idx];
+    const actCase=landed&&landed.querySelector(".case-card-motion.pt-h-active");
+    if(actCase){
+      setTimeout(()=>{
+        actCase.classList.remove("pt-mobile-active");
+        void actCase.offsetWidth;
+        actCase.classList.add("pt-mobile-active");
+      },220);
+    }
+
+    setTimeout(()=>{
+      busy=false;
+      positionSlides(false);
+    },580);
+  };
+
+  const canScrollSlide=(s,dy)=>{
+    if(!s)return false;
+    const maxS=s.scrollHeight-s.clientHeight;
+    if(maxS<=4)return false;
+    if(dy>0&&s.scrollTop>2)return true;      // pulling down to scroll up inside slide
+    if(dy<0&&s.scrollTop<maxS-2)return true; // pushing up to scroll down inside slide
+    return false;
+  };
+
+  const onTouchStart=e=>{
+    if(!active||busy||overlayOpen())return;
+    if(e.touches.length!==1)return;
+    const t=e.touches[0];
+    const inH=Boolean(e.target.closest&&e.target.closest(".pt-h-track"));
+    touch={x:t.clientX,y:t.clientY,t:Date.now(),axis:null,inH,dy:0,dx:0};
+  };
+
+  const onTouchMove=e=>{
+    if(!touch||!active||busy||overlayOpen())return;
+    const t=e.touches[0];
+    const dx=t.clientX-touch.x;
+    const dy=t.clientY-touch.y;
+    touch.dx=dx;touch.dy=dy;
+
+    if(!touch.axis){
+      if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+      touch.axis=Math.abs(dx)>Math.abs(dy)*1.05?"x":"y";
+    }
+    if(touch.axis==="x")return; // Native horizontal carousel handles X swipes cleanly
+
+    // Allow internal vertical scroll when a slide overflows a short Telegram WebView
+    const cur=slides[idx];
+    if(canScrollSlide(cur,dy))return;
+
+    // 1:1 finger tracking phase (no CSS transition while finger is down)
+    const dir=dy<0?1:-1;
+    const nextIdx=idx+dir;
+    const hasNext=nextIdx>=0&&nextIdx<slides.length;
+    const damped=hasNext?dy*0.42:dy*0.16;
+
+    if(e.cancelable)e.preventDefault();
+    cur.classList.remove("pt-slide-animating");
+    cur.classList.add("pt-slide-visible");
+    if(dir>0&&hasNext){
+      const nxt=slides[nextIdx];
+      const pct=Math.max(0,100+(dy/Math.max(1,window.innerHeight))*88);
+      const prog=Math.min(1,Math.abs(dy)/Math.max(1,window.innerHeight));
+      cur.style.zIndex="18";
+      cur.style.transform=`translate3d(0, ${-prog*14}%, 0) scale(${1-prog*0.06})`;
+      cur.style.opacity=String(1-prog*0.45);
+      nxt.classList.remove("pt-slide-animating");
+      nxt.classList.add("pt-slide-visible");
+      nxt.style.zIndex="26";
+      nxt.style.transform=`translate3d(0, ${pct}%, 0) scale(1)`;
+      nxt.style.opacity="1";
+    }else if(dir<0&&hasNext){
+      const prv=slides[nextIdx];
+      const prog=Math.min(1,Math.abs(dy)/Math.max(1,window.innerHeight));
+      cur.style.zIndex="26";
+      cur.style.transform=`translate3d(0, ${Math.max(0,dy*0.86)}px, 0) scale(1)`;
+      cur.style.opacity="1";
+      prv.classList.remove("pt-slide-animating");
+      prv.classList.add("pt-slide-visible","pt-slide-receding");
+      prv.style.zIndex="18";
+      prv.style.transform=`translate3d(0, ${(-1+prog)*14}%, 0) scale(${0.94+prog*0.06})`;
+      prv.style.opacity=String(0.35+prog*0.65);
+    }else{
+      cur.style.transform=`translate3d(0, ${damped}px, 0) scale(1)`;
+    }
+  };
+
+  const onTouchEnd=()=>{
+    if(!touch||!active){touch=null;return;}
+    const {axis,dy,t}=touch;
+    touch=null;
+    if(axis!=="y"||busy||overlayOpen())return;
+    const cur=slides[idx];
+    if(canScrollSlide(cur,dy))return;
+
+    const dt=Math.max(16,Date.now()-t);
+    const vy=dy/dt;
+    const distOk=Math.abs(dy)>=52;
+    const flickOk=Math.abs(vy)>=0.32&&Math.abs(dy)>=22;
+
+    if(dy<0&&(distOk||flickOk)&&idx<slides.length-1){
+      goTo(idx+1);
+    }else if(dy>0&&(distOk||flickOk)&&idx>0){
+      goTo(idx-1);
+    }else{
+      positionSlides(true);
+    }
+  };
+
+  const onWheel=e=>{
+    if(!active||busy||overlayOpen())return;
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(Math.abs(e.deltaY)<24)return;
+    const now=Date.now();
+    if(now-wheelLock<620)return;
+    const cur=slides[idx];
+    const dy=-e.deltaY;
+    if(canScrollSlide(cur,dy))return;
+    wheelLock=now;
+    if(e.deltaY>0&&idx<slides.length-1)goTo(idx+1);
+    else if(e.deltaY<0&&idx>0)goTo(idx-1);
+  };
+
+  const teardown=()=>{
+    if(!active)return;
+    active=false;
+    document.documentElement.classList.remove("pt-deck-mode");
+    slides.forEach(s=>{
+      s.classList.remove("pt-deck-slide","pt-slide-visible","pt-slide-current","pt-slide-animating","pt-slide-receding");
+      s.style.cssText="";
+      s.querySelectorAll(".pt-deck-reveal").forEach(el=>el.classList.remove("pt-deck-reveal","pt-deck-reveal-d1","pt-deck-reveal-d2"));
+    });
+    slides=[];
+    cleanHorizontal();
+    if(rail){rail.innerHTML="";}
+    if(cue){cue.classList.remove("pt-cue-visible");}
+  };
+
+  const mount=()=>{
+    if(!isHome()||!isMob()){teardown();return;}
+    const sections=Array.from(document.querySelectorAll("main > div > section"));
+    const footer=document.querySelector("footer");
+    if(sections.length<4){
+      setTimeout(mount,140);
+      return;
+    }
+    const list=footer?[...sections,footer]:sections;
+    if(active && slides.length===list.length && slides[0]===list[0])return;
+
+    teardown();
+    active=true;
+    slides=list;
+    idx=0;
+    document.documentElement.classList.add("pt-deck-mode");
+    ensureChrome();
+
+    slides.forEach((s,sIdx)=>{
+      s.classList.add("pt-deck-slide");
+      // Subtle cohesive inner entrance markers
+      if(sIdx>0){
+        const head=s.querySelector("h2")||s.querySelector("header");
+        if(head)head.classList.add("pt-deck-reveal");
+      }
+    });
+
+    // Horizontal swipe card decks inside Founders, Principles, Cases, Directions
+    const foundersGrid=document.querySelector("section#founders > div.lg\\:hidden > div.grid");
+    if(foundersGrid){
+      foundersGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
+      setupHorizontalTrack(foundersGrid,"article");
+    }
+    const principlesSec=sections[2];
+    if(principlesSec){
+      const pGrid=principlesSec.querySelector(".grid.md\\:grid-cols-3");
+      if(pGrid){
+        pGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
+        setupHorizontalTrack(pGrid,null);
+      }
+    }
+    const casesGrid=document.querySelector("section .grid.md\\:grid-cols-2");
+    if(casesGrid&&casesGrid.querySelector(".case-card-motion")){
+      casesGrid.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
+      setupHorizontalTrack(casesGrid,".case-card-motion");
+    }
+    const dirLayout=document.querySelector(".dir-layout");
+    if(dirLayout){
+      dirLayout.classList.add("pt-deck-reveal","pt-deck-reveal-d1");
+      setupHorizontalTrack(dirLayout,".dir-flagship, .dir-secondary-card");
+    }
+
+    // Build right-edge chapter rail
+    rail.innerHTML="";
+    const labels=["Главная","Основатели","Принцип","Кейсы","Форматы","Контакты"];
+    deckDotEls=slides.map((_,i)=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.setAttribute("aria-label",labels[i]||("Экран "+(i+1)));
+      b.addEventListener("click",()=>goTo(i));
+      rail.appendChild(b);
+      return b;
+    });
+
+    positionSlides(false);
+    window.scrollTo(0,0);
+  };
+
+  document.addEventListener("touchstart",onTouchStart,{passive:true});
+  document.addEventListener("touchmove",onTouchMove,{passive:false});
+  document.addEventListener("touchend",onTouchEnd,{passive:true});
+  document.addEventListener("touchcancel",onTouchEnd,{passive:true});
+  window.addEventListener("wheel",onWheel,{passive:true});
+  window.addEventListener("hashchange",()=>setTimeout(mount,120));
+  window.addEventListener("resize",()=>setTimeout(mount,180));
+  window.addEventListener("load",()=>setTimeout(mount,220));
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(mount,220));
+  else setTimeout(mount,220);
 })();
 
 

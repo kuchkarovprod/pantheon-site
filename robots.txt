@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Block aggressive scraper/crawler bots to protect bandwidth
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://pantheonprod.pro/sitemap.xml

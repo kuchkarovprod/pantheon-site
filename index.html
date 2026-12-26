@@ -1966,7 +1966,7 @@ Error generating stack: `+a.message+`
 
   // 3) LIVE METRIC COUNTERS + 4) MASKED H2 REVEAL (IntersectionObserver, runs on every route)
   const parseMetric=txt=>{
-    const m=txt.trim().match(/^([^\d]*)(\d[\d\s]*(?:[.,]\d+)?)(.*)$/);
+    const m=txt.trim().match(/^([^\d]*)(\d(?:[\d\s]*\d)?(?:[.,]\d+)?)(.*)$/);
     if(!m)return null;
     const prefix=m[1], numRaw=m[2], suffix=m[3];
     const hasSpaces=/\s/.test(numRaw);
@@ -2017,7 +2017,7 @@ Error generating stack: `+a.message+`
     },{threshold:0.15,rootMargin:"0px 0px -30px 0px"});
 
     // Counters on open case detail header (desktop only to avoid post-curtain number flash on mobile)
-    if(window.matchMedia("(pointer: fine)").matches)document.querySelectorAll(".sm\\:grid-cols-3 p.font-serif-editorial").forEach(el=>{
+    if(window.innerWidth>=768&&window.matchMedia("(pointer: fine)").matches)document.querySelectorAll(".sm\\:grid-cols-3 p.font-serif-editorial").forEach(el=>{
       if(el.dataset.ptDone)return;
       const orig=(el.textContent||"").trim();
       if(parseMetric(orig)){
